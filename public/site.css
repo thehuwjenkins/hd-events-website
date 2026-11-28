@@ -428,3 +428,8 @@
 .ct-tips li b { display: block; color: #fff; font-size: 18px; font-weight: 500; }
 @media (max-width: 1000px) { .ct-grid { grid-template-columns: 1fr 1fr; } .ct-tips { grid-template-columns: 1fr; gap: 24px; } }
 @media (max-width: 640px) { .ct-hero { padding: 110px 16px 24px; } .ct-grid { grid-template-columns: 1fr; padding: 10px 16px 50px; } .ct-tips { padding: 40px 16px 50px; } }
+
+/* ---------- Home: big logo in the hero, larger header logo before scrolling ---------- */
+.hero-logo { display: block; width: clamp(240px, 30vw, 440px); height: auto; margin: 0 0 18px -12px; filter: drop-shadow(0 6px 30px #00eeed33); }
+body.home:not(.page) .site-header:not(.scrolled) .brand img { width: 170px; height: 80px; }
+@media (max-width: 700px) { .hero-logo { width: 72vw; margin: 0 0 10px -8px; } body.home:not(.page) .site-header:not(.scrolled) .brand img { width: 118px; height: 56px; } }
