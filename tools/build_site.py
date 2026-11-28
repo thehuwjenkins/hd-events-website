@@ -65,14 +65,14 @@ def header(active=None):
 
 
 def footer():
-    links = [(l, t) for l, t in MENU if not isinstance(t, list) and t != "events"] + [(l, s) for l, s, _ in MENU[-1][1] if not s.startswith("http")]
+    links = [(l, t) for l, t in MENU if not isinstance(t, list) and t != "events"] + [(l, s) for l, s, _ in MENU[-1][1] if not s.startswith("http") and s != "contact"]
     svc = "".join(f'<li><a href="{s if s.startswith(("/", "http")) else "/" + s}">{e(l)}</a></li>' for l, s in links)
     return f'''<footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand"><a class="brand" href="/"><img src="/assets/logo.png" alt="HD Events" width="130" height="65"></a>
       <p>Event AV hire, AV delivery by technicians, and custom-built digital lecterns. Sound, screens and lighting, supplied and run by our own team across London and the UK.</p></div>
     <div><h2>Services</h2><ul>{svc}</ul></div>
-    <div><h2>Contact</h2><ul><li><a href="tel:{PHONE_LINK}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp us ↗</a></li><li><a href="{QUOTE}" data-enquiry>Request a quote ↗</a></li></ul></div>
+    <div><h2>Contact</h2><ul><li><a href="tel:{PHONE_LINK}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp us ↗</a></li><li><a href="{QUOTE}" data-enquiry>Request a quote ↗</a></li><li><a href="/contact">All contact options</a></li></ul></div>
     <div><h2>Follow</h2><ul><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="/events">Upcoming events</a></li></ul></div>
   </div>
   <div class="footer-base"><span>© {datetime.date.today().year} HD Events · Corporate audio visual hire · London &amp; nationwide</span><span class="footer-links"><a href="https://hq.hd-events.co.uk/">Staff &amp; crew login</a><a href="#">Back to top ↑</a></span></div>
@@ -380,6 +380,17 @@ def service_page(slug, p):
 
 
 # ---------- Events page ----------
+CONTACT_PAGE = dict(
+    title="Contact HD Events | AV Hire Quotes, Bookings & Enquiries | London & UK",
+    description="Get in touch with HD Events for AV hire, AV delivery, digital lecterns and installations. WhatsApp, call or email us, or send your event details for a quote.",
+    faqs=[
+        ("What should I include in an enquiry?", "The date and times, the venue, roughly how many guests, and what is happening on the day (speeches, a band, a presentation, an awards ceremony). If you have a running order or a venue tech spec, send that too."),
+        ("How quickly will you reply?", "We reply as quickly as we can. WhatsApp is the fastest way to reach us, and you can send photos, plans or a voice note."),
+        ("Do you cover my area?", "We focus on London and cover the whole UK, including Wales, the South West, the Midlands and the North."),
+        ("Can I see a digital lectern before I buy?", "Get in touch and we can send photos and videos of our lecterns in use, or talk about seeing one in person."),
+    ],
+)
+
 EVENTS_PAGE = dict(
     title="Upcoming Events & Tickets | HD Events",
     description="Events hosted by HD Events: dates, venues and tickets for our upcoming live music, festival and community events in South Wales and beyond.",
@@ -468,6 +479,70 @@ def event_jsonld(ev):
             offer["price"] = "0"
         out["offers"] = offer
     return out
+
+
+def contact_page():
+    P = CONTACT_PAGE
+    page_url = url("contact")
+    graph = [
+        {"@type": "ContactPage", "@id": page_url + "#webpage", "url": page_url, "name": P["title"], "description": P["description"],
+         "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": ORG_ID}, "dateModified": TODAY, "inLanguage": "en-GB"},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Contact", "item": page_url}]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in P["faqs"]]},
+        ORG,
+    ]
+    card = lambda icon, title, text, href, label, extra="": f'''<a class="ct-card" href="{href}"{extra}><span class="ct-icon" aria-hidden="true">{icon}</span><b>{title}</b><span>{text}</span><span class="ct-go">{label}</span></a>'''
+    cards = "".join([
+        card("💬", "WhatsApp", "The quickest way to reach us. Send photos, plans or a voice note.", WHATSAPP, "Message us ↗", ' target="_blank" rel="noopener"'),
+        card("📞", "Call", PHONE, "tel:" + PHONE_LINK, "Call now →"),
+        card("✉️", "Email", EMAIL, "mailto:" + EMAIL, "Send an email →"),
+        card("📝", "Request a quote", "Tell us the date, venue and what you need, and we'll send an itemised quote.", QUOTE, "Open the form ↗", " data-enquiry"),
+        card("🚐", "Book a driver", "AV delivery and collection by technicians, from £85 each way.", "/av-delivery-collection#book", "Book a driver →"),
+        card("🎤", "Build a digital lectern", "Choose your screen, mic and options and see the price as you go.", "/digital-lecterns#build", "Build and price →"),
+    ])
+    return f'''<!doctype html>
+<html lang="en-GB">
+<head>
+{HEAD_COMMON}
+<title>{e(P["title"])}</title>
+<meta name="description" content="{e(P["description"])}">
+{social(P["title"], P["description"], page_url, "corporate-setup.jpg")}
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/site.css">
+{jsonld({"@context": "https://schema.org", "@graph": graph})}
+</head>
+<body class="home page contact-page">
+<a class="skip" href="#main">Skip to content</a>
+{header(None)}
+{WHATSAPP_BUTTON}
+<main id="main">
+  <section class="ct-hero" aria-labelledby="page-title">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Contact</span></nav>
+    <p class="eyebrow"><i></i> CONTACT HD EVENTS</p>
+    <h1 id="page-title">Let's talk about <br><span>your event.</span></h1>
+    <p class="hero-sub">AV hire, delivery, digital lecterns, installations or something bespoke. Pick whichever way suits you and we'll take it from there.</p>
+  </section>
+  <section class="ct-grid" aria-label="Ways to contact us">{cards}</section>
+  <section class="ct-tips" aria-labelledby="tips-title">
+    <div><p class="eyebrow"><i></i> FOR THE FASTEST QUOTE</p><h2 id="tips-title">Tell us four things.</h2></div>
+    <ol><li><b>When</b>The date, and rough times for setup, the event and pack-down.</li><li><b>Where</b>The venue, and anything we should know about access or power.</li><li><b>How many</b>Roughly how many guests, and how many people will speak or perform.</li><li><b>What's happening</b>Speeches, presentations, a band, awards, a festival stage. A running order or venue tech spec helps.</li></ol>
+  </section>
+  <section class="faq" aria-labelledby="faq-title">
+    <div class="section-intro"><p class="eyebrow"><i></i> QUESTIONS</p><h2 id="faq-title">Before you get in touch.</h2></div>
+    {faq_html(P["faqs"])}
+  </section>
+</main>
+{footer()}
+{DIALOG}
+<script src="/contact.js"></script>
+<script src="/nav.js"></script>
+<script src="/home.js"></script>
+</body>
+</html>
+'''
 
 
 def event_page(ev):
@@ -708,6 +783,40 @@ def write(name, text):
     open(os.path.join(ROOT, name), "w", encoding="utf-8").write(text)
 
 
+def webp_images():
+    """Make a WebP copy of every JPEG/PNG photo in assets (about a third smaller) and point <img> tags at it.
+    The JPEGs stay for social previews (og:image) and structured data, which expect JPEG/PNG."""
+    try:
+        from PIL import Image
+    except ImportError:
+        print("Pillow not installed: skipping WebP images")
+        return
+    assets = os.path.join(ROOT, "assets")
+    have = set()
+    for folder, _, files in os.walk(assets):
+        for f in files:
+            if not f.lower().endswith((".jpg", ".jpeg")):
+                continue
+            src = os.path.join(folder, f)
+            dst = os.path.splitext(src)[0] + ".webp"
+            if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
+                im = Image.open(src).convert("RGB")
+                if im.width > 1800:
+                    im = im.resize((1800, round(im.height * 1800 / im.width)))
+                im.save(dst, "WEBP", quality=78, method=6)
+            have.add("/" + os.path.relpath(src, ROOT).replace(os.sep, "/"))
+    pages = [f for f in os.listdir(ROOT) if f.endswith(".html")]
+    if os.path.isdir(os.path.join(ROOT, "events")):
+        pages += ["events/" + f for f in os.listdir(os.path.join(ROOT, "events")) if f.endswith(".html")]
+    swap = lambda m: m.group(1) + os.path.splitext(m.group(2))[0] + ".webp" + m.group(3) if m.group(2) in have else m.group(0)
+    for f in pages:
+        path = os.path.join(ROOT, f)
+        t = open(path, encoding="utf-8").read()
+        t2 = re.sub(r"(<img\b[^>]*?\ssrc=\")(/assets/[^\"]+\.jpe?g)(\")", swap, t)
+        if t2 != t:
+            open(path, "w", encoding="utf-8").write(t2)
+
+
 def stamp_assets():
     """Add ?v=<content hash> to every CSS/JS link so visitors always get the latest styles."""
     import hashlib
@@ -727,6 +836,7 @@ def main():
     for slug, p in PAGES.items():
         write(slug + ".html", service_page(slug, p))
     write("events.html", events_page())
+    write("contact.html", contact_page())
     os.makedirs(os.path.join(ROOT, "events"), exist_ok=True)
     for ev in EVENTS:
         if ev.get("slug"):
@@ -735,10 +845,11 @@ def main():
     for old in REDIRECTS:
         if old.endswith(".html") and os.path.exists(os.path.join(ROOT, old[1:])):
             os.remove(os.path.join(ROOT, old[1:]))
+    webp_images()
     stamp_assets()
     write("_redirects", "".join(f"{a} {b} 301\n" for a, b in REDIRECTS.items()))
     write("_headers", "/assets/*\n  Cache-Control: public, max-age=2592000\n/*.css\n  Cache-Control: public, max-age=86400\n/*.js\n  Cache-Control: public, max-age=86400\n")
-    urls = [("", "1.0")] + [(s, "0.9" if PAGES[s]["nav"] != "More" else "0.6") for s in PAGES] + [("events", "0.8")] + [("events/" + ev["slug"], "0.7") for ev in EVENTS if ev.get("slug")]
+    urls = [("", "1.0")] + [(s, "0.9" if PAGES[s]["nav"] != "More" else "0.6") for s in PAGES] + [("events", "0.8"), ("contact", "0.7")] + [("events/" + ev["slug"], "0.7") for ev in EVENTS if ev.get("slug")]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{url(s)}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n" for s, pr in urls) + "</urlset>\n")
     bots = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended", "DuckDuckBot"]

@@ -31,6 +31,7 @@ MENU = [
         ("Digital lectern buyer's guide", "digital-lectern-guide", "Costs, specs and buy-or-hire advice"),
         ("PA repairs", "pa-repairs", "Fault-finding and repairs for PA equipment"),
         ("Our work", "/#work", "Recent events and venues"),
+        ("Contact us", "contact", "Phone, WhatsApp, email and quotes"),
     ]),
 ]
 
