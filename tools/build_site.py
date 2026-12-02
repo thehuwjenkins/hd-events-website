@@ -75,7 +75,7 @@ def footer():
     <div><h2>Contact</h2><ul><li><a href="tel:{PHONE_LINK}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp us ↗</a></li><li><a href="{QUOTE}" data-enquiry>Request a quote ↗</a></li><li><a href="/contact">All contact options</a></li></ul></div>
     <div><h2>Follow</h2><ul><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="/events">Upcoming events</a></li></ul></div>
   </div>
-  <div class="footer-base"><span>© {datetime.date.today().year} HD Events · Corporate audio visual hire · London &amp; nationwide</span><span class="footer-links"><a href="https://hq.hd-events.co.uk/">Staff &amp; crew login</a><a href="#">Back to top ↑</a></span></div>
+  <div class="footer-base"><span>© {datetime.date.today().year} HD Events · Corporate audio visual hire · London &amp; nationwide</span><span class="footer-links"><a href="/privacy">Privacy &amp; cookies</a><a href="https://hq.hd-events.co.uk/">Staff &amp; crew login</a><a href="#">Back to top ↑</a></span></div>
 </footer>'''
 
 
@@ -817,6 +817,86 @@ def webp_images():
             open(path, "w", encoding="utf-8").write(t2)
 
 
+
+PRIVACY_UPDATED = "2 December 2026"
+PRIVACY_SECTIONS = [
+    ("Who we are", [
+        "HD Events provides event production, AV hire, AV delivery and digital lecterns. We decide how the personal information described here is used, so we are its data controller under UK data protection law (the UK GDPR and the Data Protection Act 2018).",
+        f'Questions about your data, or requests to use your rights: email <a href="mailto:{EMAIL}">{EMAIL}</a> or call <a href="tel:{PHONE_LINK}">{PHONE}</a>.',
+    ]),
+    ("What we collect and why", [
+        "<b>Enquiries and quotes.</b> When you contact us by our quote form, email, phone or WhatsApp we keep your name, contact details, organisation and what you tell us about your event, so we can reply and quote. Lawful basis: taking steps at your request before a contract.",
+        "<b>Bookings.</b> If you book, we keep the event details, venue, contacts on the day, quotes, invoices, payments and the hire agreement you sign. Lawful basis: performing our contract with you, and keeping accounting records the law requires.",
+        "<b>Card payments.</b> Card payments are taken by Stripe. Your card details go straight to Stripe and are never seen or stored by us; we receive confirmation that a payment was made.",
+        "<b>Event mailing lists.</b> If you sign up for news about an event (for example Aberavon Beach Fest) we keep your name, email and the details you choose to give, with a record of what you agreed to and when. Lawful basis: your consent, which you can withdraw at any time.",
+        "<b>Crew and suppliers.</b> We keep contact details, availability and job records for the freelancers and suppliers we work with. Lawful basis: our contract with you and our legitimate interest in running events safely.",
+        "<b>Website visits.</b> If you accept cookies, Google Analytics and Google Ads measure how the site is used and which pages lead to enquiries (including clicks on our WhatsApp button). If you decline, these never load.",
+    ]),
+    ("Cookies", [
+        "We remember your cookie choice in your browser so we don't ask again. Analytics and advertising cookies (Google) are set only if you press Accept. You can change your mind with the <b>Cookie settings</b> link at the bottom of any page.",
+    ]),
+    ("Who we share it with", [
+        "We don't sell your information. We use trusted services to run the business, each bound by data protection terms: Cloudflare (hosting our website and booking system, data stored in western Europe), Google (documents and, if you accept cookies, analytics), our email provider, Stripe (card payments), 17hats (our enquiry form) and WhatsApp (if you message us there). We may share event details with a venue or supplier where needed to deliver your event, and with authorities where the law requires it.",
+        "Some of these providers may process data outside the UK. Where they do, they use the safeguards UK law requires, such as UK adequacy regulations or the International Data Transfer Addendum.",
+    ]),
+    ("How long we keep it", [
+        "Enquiries that don't go ahead: up to 2 years, then deleted.",
+        "Bookings, invoices and payment records: 6 years after the end of the financial year, as UK tax law requires.",
+        "Event mailing lists: until you unsubscribe or ask us to remove you, or the event series ends.",
+        "Backups: our systems keep daily backups for 35 days and monthly backups for 2 years, after which they are deleted automatically.",
+    ]),
+    ("Keeping it secure", [
+        "Our booking system is only open to people we invite, with each sign-in confirmed by a code sent to their email. Each person sees only what their role needs, every change is logged, and data is encrypted in transit and backed up daily.",
+    ]),
+    ("Your rights", [
+        "You can ask for a copy of the information we hold about you, ask us to correct or delete it, object to or restrict how we use it, ask for it in a portable format, and withdraw consent at any time. We'll reply within one month. There's no charge.",
+        'If you\'re unhappy with how we\'ve handled your data, please tell us first so we can put it right. You can also complain to the Information Commissioner\'s Office: <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">ico.org.uk</a> or 0303 123 1113.',
+    ]),
+]
+
+
+def privacy_page():
+    title = "Privacy & Cookies | HD Events"
+    desc = "How HD Events collects, uses, shares and protects personal information, how long we keep it, cookies, and your rights under UK data protection law."
+    page_url = url("privacy")
+    graph = [{"@type": "WebPage", "@id": page_url + "#webpage", "url": page_url, "name": title, "description": desc,
+              "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": ORG_ID}, "dateModified": TODAY, "inLanguage": "en-GB"}, ORG]
+    body = "".join(f'<h2>{h}</h2>' + "".join(f"<p>{t}</p>" for t in paras) for h, paras in PRIVACY_SECTIONS)
+    return f'''<!doctype html>
+<html lang="en-GB">
+<head>
+{HEAD_COMMON}
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+{social(title, desc, page_url, "corporate-setup.jpg")}
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/site.css">
+{jsonld({"@context": "https://schema.org", "@graph": graph})}
+</head>
+<body class="home page contact-page privacy-page">
+<a class="skip" href="#main">Skip to content</a>
+{header(None)}
+{WHATSAPP_BUTTON}
+<main id="main">
+  <section class="ct-hero" aria-labelledby="page-title">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Privacy &amp; cookies</span></nav>
+    <p class="eyebrow"><i></i> PRIVACY NOTICE</p>
+    <h1 id="page-title">Privacy &amp; <br><span>cookies.</span></h1>
+    <p class="hero-sub">What we collect, why, who sees it, how long we keep it, and your rights. Last updated {PRIVACY_UPDATED}.</p>
+  </section>
+  <section class="legal" aria-label="Privacy notice">{body}</section>
+</main>
+{footer()}
+{DIALOG}
+<script src="/contact.js"></script>
+<script src="/nav.js"></script>
+<script src="/home.js"></script>
+</body>
+</html>
+'''
+
+
 def stamp_assets():
     """Add ?v=<content hash> to every CSS/JS link so visitors always get the latest styles."""
     import hashlib
@@ -837,6 +917,7 @@ def main():
         write(slug + ".html", service_page(slug, p))
     write("events.html", events_page())
     write("contact.html", contact_page())
+    write("privacy.html", privacy_page())
     os.makedirs(os.path.join(ROOT, "events"), exist_ok=True)
     for ev in EVENTS:
         if ev.get("slug"):
@@ -849,7 +930,7 @@ def main():
     stamp_assets()
     write("_redirects", "".join(f"{a} {b} 301\n" for a, b in REDIRECTS.items()))
     write("_headers", "/assets/*\n  Cache-Control: public, max-age=2592000\n/*.css\n  Cache-Control: public, max-age=86400\n/*.js\n  Cache-Control: public, max-age=86400\n")
-    urls = [("", "1.0")] + [(s, "0.9" if PAGES[s]["nav"] != "More" else "0.6") for s in PAGES] + [("events", "0.8"), ("contact", "0.7")] + [("events/" + ev["slug"], "0.7") for ev in EVENTS if ev.get("slug")]
+    urls = [("", "1.0")] + [(s, "0.9" if PAGES[s]["nav"] != "More" else "0.6") for s in PAGES] + [("events", "0.8"), ("contact", "0.7"), ("privacy", "0.3")] + [("events/" + ev["slug"], "0.7") for ev in EVENTS if ev.get("slug")]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{url(s)}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n" for s, pr in urls) + "</urlset>\n")
     bots = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended", "DuckDuckBot"]

@@ -72,7 +72,7 @@ document.getElementById('close-enquiry').onclick = () => enquiryForm.close();
     notice.setAttribute('role', 'region');
     notice.setAttribute('aria-label', 'Cookies');
     notice.style.cssText = 'position:fixed;bottom:12px;left:12px;right:12px;z-index:99999;background:#17212a;color:white;padding:16px;border:1px solid #82909d;border-radius:10px;max-width:470px;box-shadow:0 3px 18px #0006;font:14px/1.5 Arial,sans-serif';
-    notice.innerHTML = '<p style="margin:0 0 10px">Can we use analytics and advertising cookies to see how people use our website and measure enquiries? You can decline and still use the site.</p><button type="button" data-consent="deny" style="padding:8px 12px;margin-right:8px;cursor:pointer">Decline</button><button type="button" data-consent="accept" style="padding:8px 12px;cursor:pointer">Accept</button>';
+    notice.innerHTML = '<p style="margin:0 0 10px">Can we use analytics and advertising cookies to see how people use our website and measure enquiries? You can decline and still use the site. <a href="/privacy" style="color:inherit">Privacy &amp; cookies</a></p><button type="button" data-consent="deny" style="padding:8px 12px;margin-right:8px;cursor:pointer">Decline</button><button type="button" data-consent="accept" style="padding:8px 12px;cursor:pointer">Accept</button>';
     notice.addEventListener('click', event => {
       const button = event.target.closest('[data-consent]');
       if (button) setConsent(button.dataset.consent === 'accept');
