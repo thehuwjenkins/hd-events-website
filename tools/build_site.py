@@ -140,7 +140,8 @@ def lectern_section():
     lead = f'<li><b>Lead time</b>{e(L["lead_time"])}</li>' if L["lead_time"] else ""
     show = "".join(f'<figure><img src="/assets/{img}" alt="{e(cap)}" loading="lazy"><figcaption>{e(cap)}</figcaption></figure>' for img, cap in L["showcase"])
     showcase = f'<section class="lx-show" aria-labelledby="show-title"><div class="section-intro"><p class="eyebrow"><i></i> SEE IT IN ACTION</p><h2 id="show-title">Built for the<br>moments that matter.</h2></div><div class="lx-show-row">{show}</div></section>'
-    return showcase + f'''<section class="lx" id="build" aria-labelledby="build-title">
+    video = """<section class="lx-video" aria-labelledby="video-title"><div class="lx-video-frame"><video src="/assets/lectern-advert.mp4" poster="/assets/lectern-advert-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="30-second video: HD Events digital lecterns for hire and custom builds"></video></div><div class="lx-video-copy"><p class="eyebrow"><i></i> 30 SECONDS</p><h2 id="video-title">See it<br><span>centre stage.</span></h2><p>Your logo, sponsors or speaker names on a full-height portrait screen, in front of every camera in the room. Hire one for an awards night or conference, or have one built for your venue.</p><div class="hero-actions"><a class="button driver" href="#build">Build &amp; price yours <span>→</span></a><a class="button" href="#hire">Hire one <span>↗</span></a></div></div></section>"""
+    return video + showcase + f'''<section class="lx" id="build" aria-labelledby="build-title">
     <div class="section-intro"><p class="eyebrow"><i></i> BUILD YOUR LECTERN</p><h2 id="build-title">Choose your<br><span>specification.</span></h2>
     <p>Start with our standard digital lectern, add the upgrades you need, and send us your specification. We will confirm a fixed price and build date.</p></div>
     <div class="lx-grid">
@@ -287,7 +288,7 @@ def service_page(slug, p):
                       "mainEntityOfPage": {"@id": page_url + "#webpage"}, "about": "Digital lecterns"})
     if p.get("lectern"):
         graph.append({"@type": "Product", "name": "HD Events custom digital lectern", "brand": {"@type": "Brand", "name": "HD Events"},
-                      "manufacturer": {"@id": ORG_ID}, "image": [SITE + "/assets/digital-lecterns.jpg", SITE + "/assets/digital-lecterns-portrait.jpg"],
+                      "manufacturer": {"@id": ORG_ID}, "image": [SITE + "/assets/lectern-studio-hall.jpg", SITE + "/assets/lectern-studio.jpg", SITE + "/assets/lectern-steel-awards.jpg"], "subjectOf": {"@type": "VideoObject", "name": "HD Events digital lecterns", "description": "30-second look at HD Events digital lecterns for hire and custom builds.", "contentUrl": SITE + "/assets/lectern-advert.mp4", "thumbnailUrl": SITE + "/assets/lectern-advert-poster.jpg", "uploadDate": "2026-12-03", "duration": "PT30S"},
                       "description": "Custom-built digital lectern with full-height front display, optional comfort monitor, microphone inputs and Kramer CAT6 signal converters. Built to specification in the UK; also available to hire.",
                       "category": "Lecterns", "offers": offers})
 

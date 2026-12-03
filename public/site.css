@@ -170,7 +170,7 @@
 
 /* Lectern showcase */
 .lx-show { padding: 100px 6% 20px; }
-.lx-show-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.lx-show-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
 .lx-show figure { margin: 0; position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 4/5; background: #15161f; }
 .lx-show img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
 .lx-show figure:hover img { transform: scale(1.05); }
@@ -440,3 +440,13 @@ body.home:not(.page) .site-header:not(.scrolled) .brand img { width: 170px; heig
 .legal p { color: #d4d8e2; line-height: 1.65; margin: 0 0 12px; }
 .legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 640px) { .legal { padding: 0 16px 60px; } }
+
+/* Lectern video (portrait, shown whole: its captions sit at the top and bottom of the frame) */
+.lx-video { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 60px; align-items: center; padding: 100px 6% 20px; }
+.lx-video-frame { aspect-ratio: 9/16; max-height: 80vh; border-radius: 22px; overflow: hidden; background: #0c0d14; box-shadow: 0 30px 80px #0008, 0 0 0 1px #ffffff14; }
+.lx-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lx-video h2 { font-size: clamp(36px, 4.4vw, 64px); font-weight: 300; letter-spacing: -.045em; line-height: 1; margin: 10px 0 18px; }
+.lx-video h2 span { background: linear-gradient(90deg, var(--cyan), var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lx-video-copy p { color: #c9ccd6; max-width: 520px; }
+@media (max-width: 800px) { .lx-video { grid-template-columns: 1fr; gap: 30px; padding: 64px 16px 10px; } .lx-video-frame { width: min(100%, 360px); margin: 0 auto; max-height: none; } }
+@media (prefers-reduced-motion: reduce) { .lx-video video { animation: none; } }

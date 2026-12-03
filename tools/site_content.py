@@ -615,8 +615,9 @@ LECTERN = dict(
         ("player", "Built-in media player", "Show logos and content on the front screen without a laptop.", None, False, "Built-in extras"),
     ],
     showcase=[
+        ("lectern-studio-hall.jpg", "Standard black finish with two gooseneck microphones"),
         ("lectern-steel-awards.jpg", "Brushed steel finish, branded for the 2026 Player Awards at the Brangwyn Hall"),
-        ("lectern-screen-detail.jpg", "Full-height front display with conference welcome screen"),
+        ("lectern-studio.jpg", "Full-height front display: your logo, sponsors or speaker names"),
         ("lectern-top-monitor.jpg", "Built-in comfort monitor, gooseneck mic and pull-out laptop shelf"),
         ("lectern-in-use.jpg", "In use at the British Nuclear Medicine Society Autumn Meeting 2026"),
         ("lectern-rear-panel.jpg", "Rear panel: HDMI, powerCON power and XLR microphone connections"),
