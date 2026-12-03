@@ -837,7 +837,7 @@ PRIVACY_SECTIONS = [
         "We remember your cookie choice in your browser so we don't ask again. Analytics and advertising cookies (Google) are set only if you press Accept. You can change your mind with the <b>Cookie settings</b> link at the bottom of any page.",
     ]),
     ("Who we share it with", [
-        "We don't sell your information. We use trusted services to run the business, each bound by data protection terms: Cloudflare (hosting our website and booking system, data stored in western Europe), Google (documents and, if you accept cookies, analytics), our email provider, Stripe (card payments), 17hats (our enquiry form) and WhatsApp (if you message us there). We may share event details with a venue or supplier where needed to deliver your event, and with authorities where the law requires it.",
+        "We don't sell your information. We use trusted services to run the business, each bound by data protection terms: Cloudflare (hosting our website and booking system, data stored in western Europe), Google (Google Workspace for email and documents and, if you accept cookies, Analytics and Ads), Stripe (card payments), 17hats (our enquiry form) and WhatsApp (if you message us there). We may share event details with a venue or supplier where needed to deliver your event, and with authorities where the law requires it.",
         "Some of these providers may process data outside the UK. Where they do, they use the safeguards UK law requires, such as UK adequacy regulations or the International Data Transfer Addendum.",
     ]),
     ("How long we keep it", [
