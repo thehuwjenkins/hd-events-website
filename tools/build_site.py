@@ -819,7 +819,7 @@ def webp_images():
 
 
 
-PRIVACY_UPDATED = "2 December 2026"
+PRIVACY_UPDATED = "3 December 2026"
 PRIVACY_SECTIONS = [
     ("Who we are", [
         "HD Events provides event production, AV hire, AV delivery and digital lecterns. We decide how the personal information described here is used, so we are its data controller under UK data protection law (the UK GDPR and the Data Protection Act 2018).",
@@ -828,6 +828,7 @@ PRIVACY_SECTIONS = [
     ("What we collect and why", [
         "<b>Enquiries and quotes.</b> When you contact us by our quote form, email, phone or WhatsApp we keep your name, contact details, organisation and what you tell us about your event, so we can reply and quote. Lawful basis: taking steps at your request before a contract.",
         "<b>Bookings.</b> If you book, we keep the event details, venue, contacts on the day, quotes, invoices, payments and the hire agreement you sign. Lawful basis: performing our contract with you, and keeping accounting records the law requires.",
+        "<b>Quote and invoice links.</b> When you open a quote or invoice link we send you, we record when it was opened, the type of device and the approximate town, so we know it reached you and when to follow up. Lawful basis: our legitimate interest in managing quotes and payments.",
         "<b>Card payments.</b> Card payments are taken by Stripe. Your card details go straight to Stripe and are never seen or stored by us; we receive confirmation that a payment was made.",
         "<b>Event mailing lists.</b> If you sign up for news about an event (for example Aberavon Beach Fest) we keep your name, email and the details you choose to give, with a record of what you agreed to and when. Lawful basis: your consent, which you can withdraw at any time.",
         "<b>Crew and suppliers.</b> We keep contact details, availability and job records for the freelancers and suppliers we work with. Lawful basis: our contract with you and our legitimate interest in running events safely.",
