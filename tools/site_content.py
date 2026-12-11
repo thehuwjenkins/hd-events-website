@@ -30,7 +30,7 @@ MENU = [
         ("AV hire in London", "av-hire-london", "Sound, screens, lecterns and crew for London events"),
         ("Digital lectern buyer's guide", "digital-lectern-guide", "Costs, specs and buy-or-hire advice"),
         ("PA repairs", "pa-repairs", "Fault-finding and repairs for PA equipment"),
-        ("Our work", "/#work", "Recent events and venues"),
+        ("Our work", "our-work", "Case studies: installs, lecterns and events"),
         ("Contact us", "contact", "Phone, WhatsApp, email and quotes"),
     ]),
 ]
@@ -671,5 +671,60 @@ EVENTS = [
         tickets="https://www.ticketsource.com/hdevents/t-zoxmeed",
         price="Adults £20 · Children £10",
         feature=True,
+    ),
+]
+
+
+# ---------- Case studies (/our-work) ----------
+# Only facts confirmed by HD Events. Add kit lists, numbers and client quotes here as they are confirmed.
+CASE_STUDIES = [
+    dict(
+        id="pontardawe-rfc",
+        title="Pontardawe RFC: permanent networked audio system",
+        kind="AV installation", place="Pontardawe, South Wales", date="October 2025",
+        summary="A permanent audio system for Pontardawe Rugby Football Club, networked and controlled from an iPad so club staff and volunteers can run it themselves.",
+        did=["Designed and installed a fixed, integrated audio system for the clubhouse.",
+             "Networked the system and set up iPad control, so staff can change sources and levels without touching the rack.",
+             "Electrical works carried out by our sub-contractor Express Electrical UK Ltd, an NICEIC approved contractor."],
+        image=None,
+    ),
+    dict(
+        id="the-swig-swansea",
+        title="The Swig, Swansea: integrated bar audio with iPad control",
+        kind="AV installation", place="Swansea", date="August 2026",
+        summary="A permanent, networked audio installation for The Swig bar in Swansea, run day to day from an iPad by the bar team.",
+        did=["Designed and installed an integrated audio system for the bar.",
+             "Networked the system with iPad control, so the team can manage music and levels from anywhere in the venue."],
+        image=None,
+    ),
+    dict(
+        id="neath-town-hall",
+        title="Neath Town Hall: temporary lighting and power",
+        kind="Temporary installation", place="Neath, South Wales", date=None,
+        summary="A temporary lighting and power installation for Neath Town Hall.",
+        did=["Supplied and installed temporary event lighting.",
+             "Planned and installed temporary power distribution for the lighting."],
+        image=None,
+    ),
+    dict(
+        id="brangwyn-hall-lecterns",
+        title="Brangwyn Hall, Swansea: custom digital lecterns",
+        kind="Digital lecterns", place="Swansea", date=None,
+        summary="Custom-built digital lecterns for the Brangwyn Hall, with full-height screens for branding and speaker names.",
+        did=["Designed and built digital lecterns to the venue's specification in our own workshop.",
+             "Full-height screens for logos, sponsor and speaker graphics."],
+        image=("digital-lecterns.jpg", "HD Events digital lecterns in a civic hall"),
+        link=("/digital-lecterns", "See our digital lecterns"),
+    ),
+    dict(
+        id="concorde-dinner",
+        title="Corporate dinner beneath Concorde",
+        kind="Corporate event AV", place=None, date=None,
+        summary="Audio, microphones and screens for a corporate gala dinner seated beneath Concorde in its hangar.",
+        did=["Sound system for speeches and music across a large hangar space.",
+             "Wireless microphones for presenters and speeches.",
+             "Screens for presentations and sponsor content, run by our technicians throughout."],
+        image=("concorde-dinner.jpg", "Corporate dinner beneath Concorde with audio, microphones and screens by HD Events"),
+        link=("/awards-gala-dinners", "Awards and gala dinner AV"),
     ),
 ]

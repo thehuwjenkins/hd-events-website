@@ -899,6 +899,68 @@ def privacy_page():
 '''
 
 
+def case_studies_page():
+    title = "Our Work: AV Installation & Event Case Studies | HD Events"
+    desc = "Case studies from HD Events: networked audio installs at Pontardawe RFC and The Swig in Swansea, Neath Town Hall lighting and power, Brangwyn Hall digital lecterns and a corporate dinner beneath Concorde."
+    page_url = url("our-work")
+    works = []
+    for c in CASE_STUDIES:
+        w = {"@type": "CreativeWork", "@id": page_url + "#" + c["id"], "name": c["title"], "description": c["summary"],
+             "genre": c["kind"], "creator": {"@id": ORG_ID}, "url": page_url + "#" + c["id"]}
+        if c.get("place"):
+            w["locationCreated"] = {"@type": "Place", "name": c["place"]}
+        if c.get("image"):
+            w["image"] = SITE + "/assets/" + c["image"][0]
+        works.append(w)
+    graph = [{"@type": "CollectionPage", "@id": page_url + "#webpage", "url": page_url, "name": title, "description": desc,
+              "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": ORG_ID}, "dateModified": TODAY, "inLanguage": "en-GB",
+              "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": w} for i, w in enumerate(works)]}}, ORG]
+    cards = []
+    for c in CASE_STUDIES:
+        meta = " · ".join(x for x in (c["kind"], c.get("place"), c.get("date")) if x)
+        img = ""
+        if c.get("image"):
+            f, alt = c["image"]
+            img = f'<figure class="cs-photo"><img src="/assets/{f[:-4]}.webp" alt="{e(alt)}" loading="lazy"></figure>'
+        did = "".join(f"<li>{e(d)}</li>" for d in c["did"])
+        link = f'<p class="cs-link"><a href="{c["link"][0]}">{e(c["link"][1])} ↗</a></p>' if c.get("link") else ""
+        cards.append(f'<article class="cs-card" id="{c["id"]}">{img}<div class="cs-body"><p class="cs-meta">{e(meta)}</p><h2>{e(c["title"])}</h2><p class="cs-summary">{e(c["summary"])}</p><h3>What we did</h3><ul>{did}</ul>{link}</div></article>')
+    return f'''<!doctype html>
+<html lang="en-GB">
+<head>
+{HEAD_COMMON}
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+{social(title, desc, page_url, "concorde-dinner.jpg")}
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/site.css">
+{jsonld({"@context": "https://schema.org", "@graph": graph})}
+</head>
+<body class="home page contact-page work-page">
+<a class="skip" href="#main">Skip to content</a>
+{header("More")}
+{WHATSAPP_BUTTON}
+<main id="main">
+  <section class="ct-hero" aria-labelledby="page-title">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Our work</span></nav>
+    <p class="eyebrow"><i></i> CASE STUDIES</p>
+    <h1 id="page-title">Our <br><span>work.</span></h1>
+    <p class="hero-sub">Permanent installs, custom digital lecterns and event production, designed and delivered by our own team.</p>
+  </section>
+  <section class="cs-list" aria-label="Case studies">{"".join(cards)}</section>
+  <section class="cs-cta"><h2>Planning something similar?</h2><p>Tell us the venue, the date and what you need, and we will send an itemised quote.</p><div class="hero-actions"><a class="button solid" href="{QUOTE}" data-enquiry>Request a quote <span>↗</span></a><a class="button" href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp us <span>↗</span></a></div></section>
+</main>
+{footer()}
+{DIALOG}
+<script src="/contact.js"></script>
+<script src="/nav.js"></script>
+<script src="/home.js"></script>
+</body>
+</html>
+'''
+
+
 def stamp_assets():
     """Add ?v=<content hash> to every CSS/JS link so visitors always get the latest styles."""
     import hashlib
@@ -920,6 +982,7 @@ def main():
     write("events.html", events_page())
     write("contact.html", contact_page())
     write("privacy.html", privacy_page())
+    write("our-work.html", case_studies_page())
     os.makedirs(os.path.join(ROOT, "events"), exist_ok=True)
     for ev in EVENTS:
         if ev.get("slug"):
@@ -932,7 +995,7 @@ def main():
     stamp_assets()
     write("_redirects", "".join(f"{a} {b} 301\n" for a, b in REDIRECTS.items()))
     write("_headers", "/assets/*\n  Cache-Control: public, max-age=2592000\n/*.css\n  Cache-Control: public, max-age=86400\n/*.js\n  Cache-Control: public, max-age=86400\n")
-    urls = [("", "1.0")] + [(s, "0.9" if PAGES[s]["nav"] != "More" else "0.6") for s in PAGES] + [("events", "0.8"), ("contact", "0.7"), ("privacy", "0.3")] + [("events/" + ev["slug"], "0.7") for ev in EVENTS if ev.get("slug")]
+    urls = [("", "1.0")] + [(s, "0.9" if PAGES[s]["nav"] != "More" else "0.6") for s in PAGES] + [("our-work", "0.8"), ("events", "0.8"), ("contact", "0.7"), ("privacy", "0.3")] + [("events/" + ev["slug"], "0.7") for ev in EVENTS if ev.get("slug")]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{url(s)}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n" for s, pr in urls) + "</urlset>\n")
     bots = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended", "DuckDuckBot"]
@@ -944,11 +1007,12 @@ def main():
             "- Equipment brands: " + ", ".join(BRANDS) + ".\n",
             "- Corporate packages from £500 (Speaker Essentials: lectern with microphone, two Sennheiser wireless mics, compact PA, laptop audio connection, delivery, setup and collection; up to 150 guests).\n",
             "- Custom digital lecterns built to specification from £1,465, or hire from £250 per day plus delivery.\n",
-            "- Recent work includes a corporate dinner beneath Concorde, custom digital lecterns for the Brangwyn Hall in Swansea, concerts in cathedrals and theatres, and stadium and festival events.\n",
+            "- Recent work includes permanent networked audio installs at Pontardawe RFC and The Swig in Swansea, a corporate dinner beneath Concorde, custom digital lecterns for the Brangwyn Hall in Swansea, concerts in cathedrals and theatres, and stadium and festival events.\n",
             f"- Contact: {PHONE} · {EMAIL} · WhatsApp {WHATSAPP}\n",
             "\n## Services\n"]
     for slug, p in PAGES.items():
         llms.append(f"- [{p['title'].split(' | ')[0]}]({url(slug)}): {p['description']}\n")
+    llms.append(f"- [Our work: case studies]({url('our-work')}): Networked audio installs at Pontardawe RFC (October 2025) and The Swig, Swansea (August 2026), temporary lighting and power for Neath Town Hall, Brangwyn Hall digital lecterns, and a corporate dinner beneath Concorde.\n")
     llms.append(f"- [Upcoming events and tickets]({url('events')}): {EVENTS_PAGE['description']}\n")
     for ev in EVENTS:
         if ev.get("slug"):
