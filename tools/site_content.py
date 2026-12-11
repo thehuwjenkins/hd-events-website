@@ -684,8 +684,7 @@ CASE_STUDIES = [
         kind="AV installation", place="Swansea Valley, South Wales", date="October 2025",
         summary="A permanent audio system for a community rugby club in the Swansea Valley, networked and controlled from an iPad so club staff and volunteers can run it themselves.",
         did=["Designed and installed a fixed, integrated audio system for the clubhouse.",
-             "Networked the system and set up iPad control, so staff can change sources and levels without touching the rack.",
-             "Electrical works carried out by our sub-contractor Express Electrical UK Ltd, an NICEIC approved contractor."],
+             "Networked the system and set up iPad control, so staff can change sources and levels without touching the rack."],
         image=None,
     ),
     dict(
