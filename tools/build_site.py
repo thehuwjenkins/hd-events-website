@@ -901,7 +901,7 @@ def privacy_page():
 
 def case_studies_page():
     title = "Our Work: AV Installation & Event Case Studies | HD Events"
-    desc = "Case studies from HD Events: networked audio installs at Pontardawe RFC and The Swig in Swansea, Neath Town Hall lighting and power, Brangwyn Hall digital lecterns and a corporate dinner beneath Concorde."
+    desc = "Case studies from HD Events: networked audio installs for a rugby club and a city centre bar in Swansea, temporary lighting and power in Neath, two custom digital lecterns for an iconic Swansea venue, and a corporate dinner beneath Concorde."
     page_url = url("our-work")
     works = []
     for c in CASE_STUDIES:
@@ -1007,12 +1007,12 @@ def main():
             "- Equipment brands: " + ", ".join(BRANDS) + ".\n",
             "- Corporate packages from £500 (Speaker Essentials: lectern with microphone, two Sennheiser wireless mics, compact PA, laptop audio connection, delivery, setup and collection; up to 150 guests).\n",
             "- Custom digital lecterns built to specification from £1,465, or hire from £250 per day plus delivery.\n",
-            "- Recent work includes permanent networked audio installs at Pontardawe RFC and The Swig in Swansea, a corporate dinner beneath Concorde, custom digital lecterns for the Brangwyn Hall in Swansea, concerts in cathedrals and theatres, and stadium and festival events.\n",
+            "- Recent work includes permanent networked audio installs for a rugby club and a city centre bar in Swansea, a corporate dinner beneath Concorde, custom digital lecterns for the Brangwyn Hall in Swansea, concerts in cathedrals and theatres, and stadium and festival events.\n",
             f"- Contact: {PHONE} · {EMAIL} · WhatsApp {WHATSAPP}\n",
             "\n## Services\n"]
     for slug, p in PAGES.items():
         llms.append(f"- [{p['title'].split(' | ')[0]}]({url(slug)}): {p['description']}\n")
-    llms.append(f"- [Our work: case studies]({url('our-work')}): Networked audio installs at Pontardawe RFC (October 2025) and The Swig, Swansea (August 2026), temporary lighting and power for Neath Town Hall, Brangwyn Hall digital lecterns, and a corporate dinner beneath Concorde.\n")
+    llms.append(f"- [Our work: case studies]({url('our-work')}): Networked audio installs for a Swansea Valley rugby club (October 2025) and a Swansea city centre bar (August 2026), temporary lighting and power for a historic civic building in Neath, two custom digital lecterns for an iconic Swansea city centre venue, and a corporate dinner beneath Concorde.\n")
     llms.append(f"- [Upcoming events and tickets]({url('events')}): {EVENTS_PAGE['description']}\n")
     for ev in EVENTS:
         if ev.get("slug"):
