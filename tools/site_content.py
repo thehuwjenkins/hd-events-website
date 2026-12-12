@@ -697,5 +697,19 @@ EVENTS = [
         tickets="https://www.ticketsource.com/hdevents/bronwen-lewis-and-taff-rapids/e-gmavbrb",
         price="Adults £20 · Children £10",
         feature=True,
+    ),    dict(
+        slug="the-barn-dance-2027",
+        title="The Barn Dance",
+        subtitle="Country night in the barn at Weobley",
+        start="2027-10-02",
+        venue="The Barn, Weobley Castle",
+        town="Gower",
+        address="Weobley Castle, Llanrhidian, Gower SA3 1HB",
+        description="The Barn Dance returns to the barn at Weobley Castle on Gower: live local bands, ceilidh dancing and a proper country night out. Tickets coming soon.",
+        about=[
+            "The Barn Dance is back in the barn at Weobley Castle on Gower on Saturday 2 October 2027.",
+            "Expect live local bands, ceilidh dancing and a proper country night out in the barn.",
+            "Tickets are not on sale yet. Follow @hdeventsuk to hear first when they are released.",
+        ],
     ),
 ]
