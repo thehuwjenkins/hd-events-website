@@ -669,6 +669,7 @@ EVENTS = [
             ("Taff Rapids", "Welsh country band"),
         ],
         tickets="https://www.ticketsource.com/hdevents/t-zoxmeed",
+        on_sale="2026-11-28",
         price="Adults £20 · Children £10",
         status="Last few tickets",
         feature=True,
@@ -695,6 +696,7 @@ EVENTS = [
             ("Taff Rapids", "Welsh country band"),
         ],
         tickets="https://www.ticketsource.com/hdevents/bronwen-lewis-and-taff-rapids/e-gmavbrb",
+        on_sale="2026-12-12",
         price="Adults £20 · Children £10",
         feature=True,
     ),    dict(
@@ -714,6 +716,7 @@ EVENTS = [
             "2-day and 3-day passes are released first, with single-day tickets later, subject to availability. Children under 5 go free.",
         ],
         tickets="https://www.tickettailor.com/events/jopofest/2469250",
+        on_sale="2026-12-12",
         price="2-day and 3-day passes on sale now",
     ),
     dict(

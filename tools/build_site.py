@@ -290,7 +290,9 @@ def service_page(slug, p):
         graph.append({"@type": "Product", "name": "HD Events custom digital lectern", "brand": {"@type": "Brand", "name": "HD Events"},
                       "manufacturer": {"@id": ORG_ID}, "image": [SITE + "/assets/lectern-studio-hall.jpg", SITE + "/assets/lectern-studio.jpg", SITE + "/assets/lectern-steel-awards.jpg"], "subjectOf": {"@type": "VideoObject", "name": "HD Events digital lecterns", "description": "30-second look at HD Events digital lecterns for hire and custom builds.", "contentUrl": SITE + "/assets/lectern-advert.mp4", "thumbnailUrl": SITE + "/assets/lectern-advert-poster.jpg", "uploadDate": "2026-12-03", "duration": "PT30S"},
                       "description": "Custom-built digital lectern with full-height front display, optional comfort monitor, microphone inputs and Kramer CAT6 signal converters. Built to specification in the UK; also available to hire.",
-                      "category": "Lecterns", "offers": offers})
+                      "category": "Lecterns",
+                      "offers": {"@type": "Offer", "url": page_url, "priceCurrency": "GBP", "price": offers["lowPrice"],
+                                 "availability": "https://schema.org/InStock", "seller": {"@id": ORG_ID}} if offers else None})
 
     return f'''<!doctype html>
 <html lang="en-GB">
@@ -478,6 +480,8 @@ def event_jsonld(ev):
             offer["price"] = m.group(1).replace(",", "")
         elif re.search(r"free", ev.get("price") or "", re.I):
             offer["price"] = "0"
+        if ev.get("on_sale"):
+            offer["validFrom"] = ev["on_sale"] + "T00:00:00+00:00"
         out["offers"] = offer
     return out
 
