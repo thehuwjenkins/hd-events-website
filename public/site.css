@@ -455,12 +455,8 @@ body.home:not(.page) .site-header:not(.scrolled) .brand img { width: 170px; heig
 a.in-text { color: inherit; text-decoration: underline; text-decoration-color: #00eeed90; text-underline-offset: 3px; }
 a.in-text:hover { color: var(--cyan); }
 
-/* ---------- Google reviews badge (home page hero) ---------- */
-.g-badge { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 9px 16px; border-radius: 999px; background: #fff; color: #3c4043; text-decoration: none; font-size: 13.5px; font-weight: 500; box-shadow: 0 6px 24px #0006; transition: transform .15s; }
-.g-badge[hidden] { display: none; }
-.g-badge:hover { transform: translateY(-1px); }
-.g-logo { width: 22px; height: 22px; flex-shrink: 0; }
-.g-stars { position: relative; display: inline-block; font-size: 19px; line-height: 1; letter-spacing: 2px; color: #dadce0; }
-.g-stars::before { content: "★★★★★"; }
-.g-stars-fill { position: absolute; inset: 0 auto 0 0; overflow: hidden; white-space: nowrap; color: #fbbc05; }
-.g-stars-fill::before { content: "★★★★★"; }
+/* ---------- Google reviews link (home page hero): Google logo and five stars ---------- */
+.g-badge { display: inline-flex; align-items: center; gap: 12px; margin-top: 20px; text-decoration: none; transition: opacity .15s, transform .15s; }
+.g-badge:hover { opacity: .85; transform: translateY(-1px); }
+.g-logo { width: 28px; height: 28px; flex-shrink: 0; }
+.g-stars { color: #fbbc05; font-size: 24px; line-height: 1; letter-spacing: 3px; }
