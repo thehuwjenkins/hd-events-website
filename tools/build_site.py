@@ -21,6 +21,18 @@ def url(slug):
     return SITE + ("/" if slug in ("", "index") else "/" + slug)
 
 
+def fit(text, limit=160):
+    """Shorten a meta description to the limit: whole sentences if they fit well, else whole words."""
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    if end >= 90:
+        return cut[:end + 1]
+    return cut[:limit - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
 def jsonld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, indent=1).replace("</", "<\\/") + "</script>"
 
@@ -128,6 +140,15 @@ def money(n):
 
 
 def lectern_section():
+    """The 30-second video and the photo showcase (the configurator is lectern_config)."""
+    L = LECTERN
+    show = "".join(f'<figure><img src="/assets/{img}" alt="{e(cap)}" loading="lazy"><figcaption>{e(cap)}</figcaption></figure>' for img, cap in L["showcase"])
+    showcase = f'<section class="lx-show" aria-labelledby="show-title"><div class="section-intro"><p class="eyebrow"><i></i> SEE IT IN ACTION</p><h2 id="show-title">Built for the<br>moments that matter.</h2></div><div class="lx-show-row">{show}</div></section>'
+    video = """<section class="lx-video" aria-labelledby="video-title"><div class="lx-video-frame"><video src="/assets/lectern-advert.mp4" poster="/assets/lectern-advert-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="30-second video: HD Events digital lecterns for hire and custom builds"></video></div><div class="lx-video-copy"><p class="eyebrow"><i></i> 30 SECONDS</p><h2 id="video-title">See it<br><span>centre stage.</span></h2><p>Your logo, sponsors or speaker names on a full-height portrait screen, in front of every camera in the room. Hire one for an awards night or conference, or have one built for your venue.</p><div class="hero-actions"><a class="button driver" href="#build">Build &amp; price yours <span>→</span></a><a class="button" href="#hire">Hire one <span>↗</span></a></div></div></section>"""
+    return video + showcase
+
+
+def lectern_config():
     L = LECTERN
     inc = "".join(f"<li>{e(x)}</li>" for x in L["included"])
     def opt(u, n, d, pr, mon):
@@ -138,11 +159,8 @@ def lectern_section():
     rows = "\n".join(f'<fieldset class="opt-group"><legend>{e(g)}</legend>' + "".join(opt(*x[:5]) for x in L["upgrades"] if x[5] == g) + '</fieldset>' for g in groups)
     table = "".join(f'<tr><td>{e(n)}</td><td>{e(d)}</td><td>{money(pr) if pr is not None else "On request"}</td></tr>' for u, n, d, pr, mon, g in L["upgrades"])
     lead = f'<li><b>Lead time</b>{e(L["lead_time"])}</li>' if L["lead_time"] else ""
-    show = "".join(f'<figure><img src="/assets/{img}" alt="{e(cap)}" loading="lazy"><figcaption>{e(cap)}</figcaption></figure>' for img, cap in L["showcase"])
-    showcase = f'<section class="lx-show" aria-labelledby="show-title"><div class="section-intro"><p class="eyebrow"><i></i> SEE IT IN ACTION</p><h2 id="show-title">Built for the<br>moments that matter.</h2></div><div class="lx-show-row">{show}</div></section>'
-    video = """<section class="lx-video" aria-labelledby="video-title"><div class="lx-video-frame"><video src="/assets/lectern-advert.mp4" poster="/assets/lectern-advert-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="30-second video: HD Events digital lecterns for hire and custom builds"></video></div><div class="lx-video-copy"><p class="eyebrow"><i></i> 30 SECONDS</p><h2 id="video-title">See it<br><span>centre stage.</span></h2><p>Your logo, sponsors or speaker names on a full-height portrait screen, in front of every camera in the room. Hire one for an awards night or conference, or have one built for your venue.</p><div class="hero-actions"><a class="button driver" href="#build">Build &amp; price yours <span>→</span></a><a class="button" href="#hire">Hire one <span>↗</span></a></div></div></section>"""
-    return video + showcase + f'''<section class="lx" id="build" aria-labelledby="build-title">
-    <div class="section-intro"><p class="eyebrow"><i></i> BUILD YOUR LECTERN</p><h2 id="build-title">Choose your<br><span>specification.</span></h2>
+    return f'''<section class="lx" id="build" aria-labelledby="build-title">
+    <div class="section-intro"><p class="eyebrow"><i></i> LECTERN CONFIGURATOR · BUY OR CUSTOM BUILD</p><h2 id="build-title">Build &amp; price<br><span>your lectern.</span></h2>
     <p>Start with our standard digital lectern, add the upgrades you need, and send us your specification. We will confirm a fixed price and build date.</p></div>
     <div class="lx-grid">
       <div class="lx-base"><p class="eyebrow">STANDARD BUILD</p><h3>{e(L["base_name"])}</h3><p class="lx-from">From <b>{money(L["base_price"])}</b> <small>ex VAT</small></p>
@@ -168,14 +186,17 @@ def buy_or_hire():
     hire_msg = "Hi HD Events, I would like to hire a digital lectern.\n\nEvent date:\nVenue / town:\nHow many lecterns:\nAnything else (mics, screens, sound):"
     from urllib.parse import quote
     return f'''<section class="choose" id="hire" aria-labelledby="choose-title">
-    <div class="section-intro"><p class="eyebrow"><i></i> BUY OR HIRE</p><h2 id="choose-title">Two ways to get one.</h2></div>
+    <div class="section-intro"><p class="eyebrow"><i></i> HIRE, BUY OR CUSTOM BUILD</p><h2 id="choose-title">Three ways to get one.</h2></div>
     <div class="choose-grid">
-      <article class="choose-card"><p class="eyebrow">BUY</p><h3>Built for your venue</h3><p class="choose-price">From <b>{money(L["base_price"])}</b> <small>ex VAT</small></p>
-        <p>For venues that host speakers often: conference centres, hotels, universities, councils and offices. Choose your options below and see the price as you go.</p>
-        <a class="button solid" href="#build">Build &amp; price yours <span>↓</span></a> <a class="text-link" href="#prices">See the full price list</a></article>
       <article class="choose-card"><p class="eyebrow">HIRE</p><h3>For a single event</h3><p class="choose-price">From <b>{money(L["hire_price"])}</b><small>/day + delivery</small></p>
-        <p>For a conference, awards night, AGM or launch. Hire a lectern on its own, or with sound, microphones and screens from our corporate AV hire.</p>
-        <a class="button solid" href="{WHATSAPP}?text={quote(hire_msg)}" target="_blank" rel="noopener">Check availability on WhatsApp <span>↗</span></a> <a class="text-link" href="{QUOTE}" data-enquiry>Or send an enquiry</a></article>
+        <p>For a conference, awards night, AGM or launch, anywhere in the UK including London. Hire a lectern on its own, or with sound, microphones and screens from our <a class="in-text" href="/corporate-av-hire">corporate AV hire</a>.</p>
+        <a class="button solid" href="{WHATSAPP}?text={quote(hire_msg)}" target="_blank" rel="noopener">Check hire availability <span>↗</span></a> <a class="text-link" href="mailto:{EMAIL}?subject={quote("Digital lectern hire")}&amp;body={quote(hire_msg)}">Email a hire enquiry</a></article>
+      <article class="choose-card"><p class="eyebrow">BUY</p><h3>Our standard build</h3><p class="choose-price">From <b>{money(L["base_price"])}</b> <small>ex VAT</small></p>
+        <p>For venues that host speakers often: conference centres, hotels, universities, councils and offices. A full-height front display in a stage-ready black cabinet, built to order in the UK and delivered UK-wide.</p>
+        <a class="button solid" href="#build">Price the standard build <span>↓</span></a> <a class="text-link" href="#prices">See the full price list</a></article>
+      <article class="choose-card"><p class="eyebrow">CUSTOM BUILD</p><h3>Branded to your spec</h3><p class="choose-price">Options from <b>{money(min(x[3] for x in L["upgrades"] if x[3]))}</b> <small>ex VAT</small></p>
+        <p>Add custom branding, a comfort or touch monitor, microphone inputs and goosenecks, a flight case, or a brushed steel finish. Tick what you need in the configurator and the price updates as you go.</p>
+        <a class="button solid" href="#build">Open the configurator <span>↓</span></a> <a class="text-link" href="/digital-lectern-guide">Read the buyer's guide</a></article>
     </div>
   </section>'''
 
@@ -243,6 +264,14 @@ def bespoke_block(p, slug):
     <div class="bespoke-actions"><a class="button solid" href="{QUOTE}" data-enquiry>Discuss your requirements <span>↗</span></a><a class="button" href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp us <span>↗</span></a></div></section>'''
 
 
+def lectern_promo(img):
+    """Cross-link from event pages to digital lectern hire and builds."""
+    L = LECTERN
+    return f'''<section class="bespoke lectern-promo" aria-labelledby="lp-title"><div><p class="eyebrow"><i></i> DIGITAL LECTERN HIRE</p><h2 id="lp-title">Put your brand on the lectern.</h2>
+    <p>Hire one of our <a class="in-text" href="/digital-lecterns">digital lecterns</a> from {money(L["hire_price"])} a day plus delivery, with your logo, sponsors or speaker names on a full-height screen, on its own or with your AV. Running a venue? Buy one built to order from {money(L["base_price"])} ex VAT, or read our <a class="in-text" href="/digital-lectern-guide">digital lectern buyer's guide</a>.</p></div>
+    <div class="bespoke-actions"><a class="button solid" href="/digital-lecterns#hire">Digital lectern hire <span>→</span></a><a class="button" href="/digital-lecterns#build">Build &amp; price one <span>→</span></a></div></section>'''
+
+
 # ---------- Service page ----------
 def service_page(slug, p):
     page_url = url(slug)
@@ -264,7 +293,7 @@ def service_page(slug, p):
     # Structured data
     offers = None
     if "£" in p["price"]:
-        price = re.search(r"£([\d,]+)", p["price"]).group(1).replace(",", "")
+        price = str(min(int(x.replace(",", "")) for x in re.findall(r"£([\d,]+)", p["price"])))
         offers = {"@type": "AggregateOffer", "priceCurrency": "GBP", "lowPrice": price, "offerCount": 1, "availability": "https://schema.org/InStock"}
     graph = [
         {"@type": "WebPage", "@id": page_url + "#webpage", "url": page_url, "name": p["title"], "description": p["description"],
@@ -287,12 +316,23 @@ def service_page(slug, p):
                       "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}, "dateModified": TODAY, "inLanguage": "en-GB",
                       "mainEntityOfPage": {"@id": page_url + "#webpage"}, "about": "Digital lecterns"})
     if p.get("lectern"):
-        graph.append({"@type": "Product", "name": "HD Events custom digital lectern", "brand": {"@type": "Brand", "name": "HD Events"},
-                      "manufacturer": {"@id": ORG_ID}, "image": [SITE + "/assets/lectern-studio-hall.jpg", SITE + "/assets/lectern-studio.jpg", SITE + "/assets/lectern-steel-awards.jpg"], "subjectOf": {"@type": "VideoObject", "name": "HD Events digital lecterns", "description": "30-second look at HD Events digital lecterns for hire and custom builds.", "contentUrl": SITE + "/assets/lectern-advert.mp4", "thumbnailUrl": SITE + "/assets/lectern-advert-poster.jpg", "uploadDate": "2026-12-03", "duration": "PT30S"},
-                      "description": "Custom-built digital lectern with full-height front display, optional comfort monitor, microphone inputs and Kramer CAT6 signal converters. Built to specification in the UK; also available to hire.",
-                      "category": "Lecterns",
-                      "offers": {"@type": "Offer", "url": page_url, "priceCurrency": "GBP", "price": offers["lowPrice"],
-                                 "availability": "https://schema.org/InStock", "seller": {"@id": ORG_ID}} if offers else None})
+        L = LECTERN
+        no_vat = {"@type": "PriceSpecification", "priceCurrency": "GBP", "valueAddedTaxIncluded": False}
+        graph.append({"@type": "Product", "@id": page_url + "#product", "name": L["base_name"], "brand": {"@type": "Brand", "name": "HD Events"},
+                      "manufacturer": {"@id": ORG_ID}, "image": [SITE + "/assets/" + img for img, _ in L["showcase"][:4]],
+                      "subjectOf": {"@type": "VideoObject", "name": "HD Events digital lecterns", "description": "30-second look at HD Events digital lecterns for hire and custom builds.", "contentUrl": SITE + "/assets/lectern-advert.mp4", "thumbnailUrl": SITE + "/assets/lectern-advert-poster.jpg", "uploadDate": "2026-12-03", "duration": "PT30S"},
+                      "description": "Digital lectern with a full-height front display, built to order in the UK by HD Events. Options include custom branding, a comfort or multi-touch presenter monitor, microphone inputs, gooseneck microphones, a padded or flight case, and Kramer CAT6 signal converters. Also available to hire.",
+                      "category": "Lecterns", "countryOfOrigin": {"@type": "Country", "name": "United Kingdom"},
+                      "additionalProperty": [{"@type": "PropertyValue", "name": "Included", "value": x} for x in L["included"]],
+                      "offers": {"@type": "Offer", "url": page_url + "#build", "priceCurrency": "GBP", "price": L["base_price"],
+                                 "priceSpecification": {**no_vat, "price": L["base_price"]}, "itemCondition": "https://schema.org/NewCondition",
+                                 "availability": "https://schema.org/MadeToOrder", "seller": {"@id": ORG_ID},
+                                 "areaServed": {"@type": "Country", "name": "United Kingdom"}}})
+        graph.append({"@type": "Service", "@id": page_url + "#hire", "name": "Digital lectern hire", "serviceType": "Digital lectern hire",
+                      "description": L["hire_note"], "provider": {"@id": ORG_ID}, "areaServed": ORG["areaServed"], "url": page_url + "#hire",
+                      "offers": {"@type": "Offer", "priceCurrency": "GBP", "price": L["hire_price"], "url": page_url + "#hire",
+                                 "priceSpecification": {"@type": "UnitPriceSpecification", "price": L["hire_price"], "priceCurrency": "GBP", "unitCode": "DAY", "unitText": "per day", "valueAddedTaxIncluded": False},
+                                 "seller": {"@id": ORG_ID}}})
 
     return f'''<!doctype html>
 <html lang="en-GB">
@@ -329,7 +369,7 @@ def service_page(slug, p):
     <h2>{e(p["intro_title"])}</h2>
     <div>{"".join(f"<p>{e(x)}</p>" for x in p["intro"])}</div>
   </section>
-  {buy_or_hire() if p.get("lectern") else ""}
+  {buy_or_hire() + lectern_config() if p.get("lectern") else ""}
 
   <section class="svc" aria-labelledby="svc-title">
     <div class="section-intro"><p class="eyebrow"><i></i> {"OPTIONS" if p.get("lectern") else "SERVICES"}</p><h2 id="svc-title">{e(p["services_title"])}</h2></div>
@@ -337,6 +377,7 @@ def service_page(slug, p):
     <ul class="event-types" aria-label="Typical events">{chips}</ul>
   </section>
   {bespoke_block(p, slug)}
+  {lectern_promo(p["lectern_promo"]) if p.get("lectern_promo") else ""}
 
   <div class="ribbon-divider" data-ribbon="0" aria-hidden="true"><canvas></canvas></div>
 
@@ -384,7 +425,7 @@ def service_page(slug, p):
 
 # ---------- Events page ----------
 CONTACT_PAGE = dict(
-    title="Contact HD Events | AV Hire Quotes, Bookings & Enquiries | London & UK",
+    title="Contact HD Events | AV Hire Quotes | London & UK",
     description="Get in touch with HD Events for AV hire, AV delivery, digital lecterns and installations. WhatsApp, call or email us, or send your event details for a quote.",
     faqs=[
         ("What should I include in an enquiry?", "The date and times, the venue, roughly how many guests, and what is happening on the day (speeches, a band, a presentation, an awards ceremony). If you have a running order or a venue tech spec, send that too."),
@@ -556,8 +597,9 @@ def event_page(ev):
     page_url = SITE + "/events/" + ev["slug"]
     status = (ev.get("status") or "").lower()
     where = ", ".join(x for x in (ev.get("venue"), ev.get("town")) if x)
-    title = f"{ev['title']} | {_nice_dates(start, end).split(' · ')[0]}, {where} | Tickets"
-    desc = ev.get("description", "")
+    day = start.strftime("%a %-d %b %Y")
+    title = next((t for t in (f"{ev['title']} | {day}, {where}", f"{ev['title']} | {day}, {ev.get('town', '')}", f"{ev['title']} | {ev.get('town', '')} tickets") if len(t) <= 60), ev["title"][:60])
+    desc = fit(ev.get("description", ""))
     if status == "cancelled":
         cta = '<span class="button ev-off" aria-disabled="true">Cancelled</span>'
     elif status == "sold out":
@@ -950,6 +992,13 @@ def main():
             "- Custom digital lecterns built to specification from £1,465, or hire from £250 per day plus delivery.\n",
             "- Recent work includes a corporate dinner beneath Concorde, custom digital lecterns for the Brangwyn Hall in Swansea, concerts in cathedrals and theatres, and stadium and festival events.\n",
             f"- Contact: {PHONE} · {EMAIL} · WhatsApp {WHATSAPP}\n",
+            "\n## Digital lecterns (hire, sale and custom builds)\n",
+            f"- Hire: from £{LECTERN['hire_price']} per day plus delivery, on its own or with a full AV package, UK-wide including London: {url('digital-lecterns')}#hire\n",
+            f"- Buy: the {LECTERN['base_name']} standard build from £{LECTERN['base_price']:,} excluding VAT, designed and built to order in the UK, delivered and installed UK-wide.\n",
+            "- Standard build includes: " + "; ".join(LECTERN["included"]) + ".\n",
+            "- Custom build options (excluding VAT): " + "; ".join(f"{n} {'£' + format(pr, ',') if pr is not None else '(price on request)'}" for _, n, _, pr, _, _ in LECTERN["upgrades"]) + ".\n",
+            f"- Online configurator with live pricing: {url('digital-lecterns')}#build · Buyer's guide: {url('digital-lectern-guide')}\n",
+            "- Digital lecterns are also called digital podiums.\n",
             "\n## Services\n"]
     for slug, p in PAGES.items():
         llms.append(f"- [{p['title'].split(' | ')[0]}]({url(slug)}): {p['description']}\n")

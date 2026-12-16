@@ -39,7 +39,7 @@ PAGES = {}
 
 PAGES["corporate-av-hire"] = dict(
     short="Corporate AV hire",
-    title="Corporate AV Hire London & UK | Conference Sound, Screens & Lighting | HD Events",
+    title="Corporate AV Hire London & UK | Conference AV | HD Events",
     description="Corporate AV hire for conferences, AGMs and launches in London and across the UK. Sound, mics, screens, lighting and lecterns with technicians. From £500.",
     nav="Corporate",
     eyebrow="CORPORATE AUDIO VISUAL HIRE · LONDON & NATIONWIDE",
@@ -75,13 +75,14 @@ PAGES["corporate-av-hire"] = dict(
         ("Can you work with our venue's in-house AV?", "Yes. We regularly work alongside venue teams, either providing the full technical package or adding to what the venue already has, such as extra microphones, lecterns or relay screens."),
         ("How far in advance should we book?", "As early as possible for busy conference periods, typically spring and autumn. We can often help at shorter notice, so it is always worth asking."),
     ],
-    related=["awards-gala-dinners", "digital-lecterns", "av-hire-london"],
+    related=["av-hire-london", "digital-lecterns", "awards-gala-dinners"],
+    lectern_promo="lectern-in-use.jpg",
     service_type="Corporate audio visual hire",
 )
 
 PAGES["awards-gala-dinners"] = dict(
     short="Awards & gala dinners",
-    title="Awards Ceremony & Gala Dinner AV Production | Sound, Screens, Lighting | HD Events",
+    title="Awards Ceremony & Gala Dinner AV Hire | HD Events",
     description="Sound, screens, lighting and lecterns for awards ceremonies and gala dinners across London and the UK. Walk-up music, winner graphics and technicians.",
     nav="Awards & Galas",
     eyebrow="AWARDS CEREMONIES & GALA DINNERS",
@@ -116,13 +117,14 @@ PAGES["awards-gala-dinners"] = dict(
         ("Do you work outside London?", "Yes. We deliver awards and gala dinners across the UK."),
         ("How much does awards night AV cost?", "Every awards night is different, so we quote individually based on guest numbers, screens, lighting and the running order. Send us your brief and we will send an itemised quote."),
     ],
-    related=["corporate-av-hire", "live-entertainment", "digital-lecterns"],
+    related=["corporate-av-hire", "digital-lecterns", "av-hire-london", "live-entertainment"],
+    lectern_promo="lectern-steel-awards.jpg",
     service_type="Awards ceremony and gala dinner production",
 )
 
 PAGES["live-entertainment"] = dict(
     short="Live music, theatre & entertainment",
-    title="Live Music, Theatre & Entertainment Sound and Lighting | HD Events",
+    title="Live Music & Theatre Sound and Lighting | HD Events",
     description="Sound, lighting and visual production for concerts, live music, theatre and entertainment across London and the UK, with experienced engineers.",
     nav="Entertainment",
     eyebrow="LIVE MUSIC, THEATRE & ENTERTAINMENT",
@@ -162,7 +164,7 @@ PAGES["live-entertainment"] = dict(
 
 PAGES["festivals-outdoor-events"] = dict(
     short="Festivals & outdoor events",
-    title="Festival & Outdoor Event Sound, Stage and Lighting Production | HD Events",
+    title="Festival & Outdoor Event Sound and Stage | HD Events",
     description="Festival and outdoor event production across the UK: KV2 Audio and NEXO stage sound, lighting, screens and crew, plus licensing and safety support.",
     nav="Festivals",
     eyebrow="FESTIVALS & OUTDOOR EVENTS",
@@ -202,7 +204,7 @@ PAGES["festivals-outdoor-events"] = dict(
 
 PAGES["dry-hire"] = dict(
     short="Dry hire",
-    title="Dry Hire: PA, Sound & Lighting Equipment Hire | KV2, NEXO, Allen & Heath | HD Events",
+    title="PA & Lighting Dry Hire UK | KV2, NEXO & more | HD Events",
     description="PA, microphone, console and lighting dry hire for crews and production companies. KV2 Audio, NEXO, Allen & Heath, Yamaha and Sennheiser. UK-wide.",
     nav="Dry Hire",
     eyebrow="DRY HIRE · SOUND & LIGHTING EQUIPMENT",
@@ -243,18 +245,20 @@ PAGES["dry-hire"] = dict(
 
 PAGES["digital-lecterns"] = dict(
     short="Digital lecterns",
-    title="Digital Lecterns for Sale & Hire UK | Custom Built with Screens | HD Events",
-    description="Custom digital lecterns built in the UK with screens, comfort monitors, mic inputs and Kramer CAT6. Built to spec from £1,465, or available to hire.",
+    title="Digital Lectern Hire & Sales UK | Custom Built | HD Events",
+    description="Digital lectern hire from £250/day, or buy a custom-built, branded lectern from £1,465. Built in the UK with screens, mics and CAT6. UK-wide delivery.",
     nav="Digital Lecterns",
-    eyebrow="DIGITAL LECTERNS · BUILT TO SPEC · SALE & HIRE",
+    eyebrow="DIGITAL LECTERN HIRE · SALES · CUSTOM BUILDS",
     h1="Give your speakers<br><span>a stage.</span>",
-    lead="Custom digital lecterns with full-height screens for your branding, slides or live content. Designed and built by HD Events to your specification, for permanent installation in your venue or available to hire for a single event.",
+    lead="Digital lecterns with a full-height screen for your branding, slides or live content. Hire one for a conference or awards night, buy our standard build for your venue, or have one custom-built and branded to your specification. Designed and built in the UK by HD Events.",
+    facts=[("From £250/day", "hire, plus delivery"), ("From £1,465", "to buy, ex VAT"), ("Built to order", "designed and built in the UK"), ("UK-wide", "delivery and installation")],
+    lectern_promo=False,
     hero="digital-lecterns.jpg",
     hero_alt="Two custom HD Events digital lecterns with built-in screens at the Brangwyn Hall, Swansea",
     price="Buy from <b>£1,465</b> · Hire from <b>£250</b>/day",
     intro_title="A lectern that works as hard as your speaker.",
     intro=[
-        "A digital lectern turns the most-photographed spot in the room into a screen for your brand. Show your logo between speakers, sponsor content, speaker names or live slides, and change it in seconds.",
+        "A digital lectern (sometimes called a digital podium) turns the most-photographed spot in the room into a screen for your brand. Show your logo between speakers, sponsor content, speaker names or live slides, and change it in seconds.",
         "Every lectern is built to order around how it will be used: the screen, the microphone, the speaker's monitor and how it connects to your AV system. We recently built a matching pair for the Brangwyn Hall in Swansea.",
     ],
     services_title="Why a digital lectern",
@@ -279,16 +283,21 @@ PAGES["digital-lecterns"] = dict(
         ("How long does a custom build take?", "Lead times depend on the specification. We will confirm the timescale when we quote."),
         ("Should I buy or hire a digital lectern?", "Buy if your venue hosts speakers regularly, such as a conference centre, hotel, university or council chamber: it pays for itself and stays branded to you. Hire if you need one for a single event or a few events a year."),
         ("Do your prices include VAT and delivery?", "No. All lectern prices are shown excluding VAT, and delivery and installation are quoted separately depending on where you are in the UK."),
+        ("What is the difference between hiring, buying and a custom build?", "Hire is for a single event: one of our lecterns from £250 per day plus delivery. Buying gets you our standard build from £1,465 excluding VAT, built to order for your venue. A custom build adds the options you choose, such as custom branding, a comfort monitor, microphones, a brushed steel finish or a flight case, priced on the configurator."),
+        ("Do you offer digital lectern hire in London?", "Yes. We hire digital lecterns for London conferences, awards ceremonies and AGMs from £250 per day plus delivery. Our technicians deliver and set them up, on their own or with sound, microphones and screens."),
+        ("Can I hire a digital lectern for a conference?", "Yes. Conferences are the most common use: the front screen shows your event branding or speaker names, and an optional comfort monitor shows the speaker their slides or notes."),
+        ("Can you build a branded digital lectern?", "Yes. The front screen shows any artwork you send, and custom branding (your logo or a branded finish on the cabinet) is a £399 option. A brushed steel finish and a built-in media player are available on request."),
+        ("What comes with the standard build?", "A full-height front display, a solid stage-ready black cabinet, a rear connection panel with HDMI and powerCON power, and hidden cable management, designed and built to order in the UK. Microphone inputs, gooseneck microphones, a comfort monitor and cases are options."),
     ],
-    related=["corporate-av-hire", "digital-lectern-guide", "av-hire-london"],
+    related=["corporate-av-hire", "awards-gala-dinners", "av-hire-london", "digital-lectern-guide"],
     service_type="Digital lectern sales and hire",
     hero_actions=[("Build &amp; price yours", "#build", "↓"), ("Hire one for an event", "#hire", "↓")],
 )
 
 PAGES["av-installations"] = dict(
     short="AV installations",
-    title="AV Installation Services UK | Fixed Sound, Lighting & Display Systems | HD Events",
-    description="Bespoke AV installations for venues, churches, schools and offices: fixed sound systems, hearing loops, integrated lighting, screens and custom control, with maintenance.",
+    title="AV Installation UK | Fixed Sound & Display | HD Events",
+    description="Bespoke AV installations for venues, churches, schools and offices: fixed sound, hearing loops, lighting, screens and control, with maintenance.",
     nav="More",
     eyebrow="FIXED AV INSTALLATIONS · DESIGN, INSTALL, SUPPORT",
     h1="Built for<br><span>your space.</span>",
@@ -421,7 +430,7 @@ PAGES["pa-repairs"] = dict(
 
 PAGES["av-delivery-collection"] = dict(
     short="AV delivery & collection",
-    title="AV Delivery & Collection | Event Equipment Transport with Technicians | HD Events",
+    title="AV Delivery & Collection by Technicians | HD Events",
     description="AV delivery and collection from £85 each way, by technicians not just drivers. Set up, stay on as crew, multi-drop runs and same-night collection.",
     nav="AV Delivery",
     eyebrow="AV DELIVERY & COLLECTION · LONDON & NATIONWIDE",
@@ -473,10 +482,10 @@ PAGES["av-delivery-collection"] = dict(
 
 PAGES["av-hire-london"] = dict(
     short="AV hire in London",
-    title="AV Hire London | Event Sound, Screens, Lecterns & Technicians | HD Events",
-    description="AV hire in London for conferences, awards, launches and parties: sound, mics, screens, lighting and digital lecterns, delivered and run by our technicians. From £500.",
+    title="AV Hire London | Conference & Event AV | HD Events",
+    description="Corporate and event AV hire in London: sound, mics, screens, lighting and digital lecterns, delivered and run by our technicians. From £500.",
     nav=None,
-    eyebrow="AV HIRE · LONDON",
+    eyebrow="CORPORATE & EVENT AV HIRE · LONDON",
     h1="AV hire in London,<br><span>delivered by technicians.</span>",
     lead="Sound systems, wireless microphones, screens, lighting and digital lecterns for London events, delivered, set up and run by our own technicians. Event packages from £500, AV delivery from £85 each way, and clear itemised quotes.",
     hero="concorde-dinner-wide.jpg",
@@ -510,9 +519,12 @@ PAGES["av-hire-london"] = dict(
         ("Can I hire a digital lectern in London?", "Yes. Our custom digital lecterns can be hired from £250 per day plus delivery, on their own or as part of a full AV package."),
         ("Do you work with London venues' in-house AV teams?", "Yes. We can provide the full technical package or add to what the venue already has, such as extra microphones, a digital lectern or relay screens."),
         ("Why are your London prices competitive?", "We do not run a central London warehouse, so we do not carry central London overheads. Our technicians bring the equipment in for each job."),
+        ("Do you provide conference AV hire in London?", "Yes. For London conferences and AGMs we supply speech sound systems, Sennheiser wireless microphones for presenters and panel Q&A, presentation and relay screens, confidence monitors, stage lighting and digital lecterns, with a technician running the day."),
+        ("Can you work around a London venue's loading bay and access times?", "Yes. We plan delivery and load-out around booked loading bays, goods lifts, access windows and late finishes, and can collect the same night."),
         ("How do I book AV for a London event?", "Send us the date, venue, number of guests and what is happening on the day, by the enquiry form, WhatsApp or phone. We reply with a recommended setup and an itemised quote."),
     ],
-    related=["corporate-av-hire", "digital-lecterns", "av-delivery-collection"],
+    related=["corporate-av-hire", "awards-gala-dinners", "digital-lecterns", "av-delivery-collection"],
+    lectern_promo="lectern-studio-hall.jpg",
     service_type="Audio visual equipment hire in London",
     area="London",
     hero_actions=[("Get a London quote", "QUOTE", "↗"), ("WhatsApp us", "WHATSAPP", "↗")],
@@ -520,8 +532,8 @@ PAGES["av-hire-london"] = dict(
 
 PAGES["digital-lectern-guide"] = dict(
     short="Digital lectern guide",
-    title="Digital Lectern Buyer's Guide: Costs, Screens & Buy vs Hire | HD Events",
-    description="What a digital lectern is, what it costs in the UK, the screen, microphone and connection options, and whether to buy or hire. A practical guide from a UK lectern builder.",
+    title="Digital Lectern Guide: Costs, Hire or Buy | HD Events",
+    description="What a digital lectern is, what it costs in the UK, the options that matter, and whether to buy or hire. A practical guide from a UK lectern builder.",
     nav=None,
     eyebrow="GUIDE · DIGITAL LECTERNS",
     h1="Digital lecterns:<br><span>a buyer's guide.</span>",
@@ -563,6 +575,8 @@ PAGES["digital-lectern-guide"] = dict(
         ("How does a digital lectern connect to the AV system?", "Usually through a rear panel with power, video and microphone connections. CAT6 video extenders such as Kramer let one network cable carry the picture from the control desk, keeping the stage tidy."),
         ("Who makes custom digital lecterns in the UK?", "HD Events designs and builds custom digital lecterns in the UK, including a matching pair for the Brangwyn Hall in Swansea, and delivers and installs them across the UK, including London."),
         ("Can a digital lectern be branded?", "Yes. The front screen can show your logo, colours, sponsors or event artwork, and change between speakers. The body and finish can also be specified when the lectern is built."),
+        ("Is a digital podium the same as a digital lectern?", "Yes. In the UK the terms are used for the same thing: a speaker's stand with a built-in screen. HD Events hires and builds them under the name digital lectern."),
+        ("Is it cheaper to hire or buy a digital lectern?", "For occasional use, hire. HD Events hire starts at £250 per day plus delivery, and the standard build costs from £1,465 excluding VAT, about the same as six days' hire before delivery. If you need a lectern more than a handful of days a year, buying usually works out cheaper."),
     ],
     related=["digital-lecterns", "corporate-av-hire", "av-installations"],
     service_type="Digital lectern design, build and hire",

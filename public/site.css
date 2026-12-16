@@ -188,7 +188,7 @@
 
 /* ---------- Lectern: buy or hire ---------- */
 .choose { padding: 60px 6% 20px; }
-.choose-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.choose-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
 .choose-card { border: 1px solid #ffffff1c; border-radius: 22px; padding: 32px; background: linear-gradient(160deg, #10112a, #0a0b12); display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .choose-card:first-child { border-color: #9145ff55; }
 .choose-card h3 { font-size: 30px; font-weight: 400; letter-spacing: -.03em; margin: 8px 0 0; }
@@ -450,3 +450,7 @@ body.home:not(.page) .site-header:not(.scrolled) .brand img { width: 170px; heig
 .lx-video-copy p { color: #c9ccd6; max-width: 520px; }
 @media (max-width: 800px) { .lx-video { grid-template-columns: 1fr; gap: 30px; padding: 64px 16px 10px; } .lx-video-frame { width: min(100%, 360px); margin: 0 auto; max-height: none; } }
 @media (prefers-reduced-motion: reduce) { .lx-video video { animation: none; } }
+
+/* Links inside a sentence keep the sentence's size */
+a.in-text { color: inherit; text-decoration: underline; text-decoration-color: #00eeed90; text-underline-offset: 3px; }
+a.in-text:hover { color: var(--cyan); }
