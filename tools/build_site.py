@@ -41,12 +41,11 @@ ORG_ID = SITE + "/#organization"
 ORG = {
     "@type": "Organization", "@id": ORG_ID, "name": "HD Events", "url": SITE + "/",
     "logo": SITE + "/assets/logo.png", "image": SITE + "/assets/concorde-dinner.jpg",
-    "description": "HD Events provides audio visual hire, technician-led AV delivery and collection, and custom-built digital lecterns across London and the UK: sound systems, wireless microphones, screens and lighting, supplied and operated by its own technical team.",
+    "description": "HD Events provides audio visual hire, technician-led AV delivery and collection, and custom-built digital lecterns from its base in Neath, South Wales, across South Wales, London and the UK: sound systems, wireless microphones, screens and lighting, supplied and operated by its own technical team.",
     "telephone": PHONE, "email": EMAIL,
     # Official profiles, so search engines connect them to this business (Google Business Profile first)
-    "sameAs": ["https://g.page/r/CTJZsE6LD8pXEBM", "https://www.facebook.com/hdeventsuk", INSTAGRAM,
-               "https://www.linkedin.com/company/hdevents", "https://www.youtube.com/channel/UCNt4qVj8R3_70i_v39LEZCw"],
-    "areaServed": [{"@type": "City", "name": "London"}, {"@type": "Country", "name": "United Kingdom"}],
+    "sameAs": [GOOGLE_REVIEWS, FACEBOOK, INSTAGRAM, LINKEDIN, YOUTUBE],
+    "areaServed": [{"@type": "AdministrativeArea", "name": "South Wales"}, {"@type": "City", "name": "Swansea"}, {"@type": "City", "name": "Cardiff"}, {"@type": "City", "name": "London"}, {"@type": "Country", "name": "United Kingdom"}],
     "knowsAbout": ["Corporate audio visual hire", "Conference AV", "Awards ceremony production", "Gala dinner production",
                    "PA hire", "Wireless microphone hire", "Relay screens", "Event lighting", "Digital lecterns",
                    "Festival sound", "Dry hire", "AV installation", "AV equipment delivery and collection", "Custom digital lectern builds"],
@@ -67,7 +66,7 @@ def header(active=None):
             cur = ' aria-current="page"' if active == label else ""
             items.append(f'<li><a href="/{target}"{cur}>{e(label)}</a></li>')
     return f'''<header class="site-header">
-  <a class="brand" href="/" aria-label="HD Events home"><img src="/assets/logo.png" alt="HD Events" width="164" height="77"></a>
+  <a class="brand" href="/" aria-label="HD Events home"><img src="/assets/logo-sm.webp" alt="HD Events" width="164" height="77"></a>
   <a class="header-login" href="https://hq.hd-events.co.uk/" aria-label="Staff and crew login"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Login</span></a>
   <nav class="main-nav" id="mainNav" aria-label="Main navigation"><ul>{"".join(items)}</ul>
     <a class="button solid nav-cta" href="{QUOTE}" data-enquiry>Request a quote <span>↗</span></a></nav>
@@ -81,13 +80,13 @@ def footer():
     svc = "".join(f'<li><a href="{s if s.startswith(("/", "http")) else "/" + s}">{e(l)}</a></li>' for l, s in links)
     return f'''<footer class="site-footer">
   <div class="footer-grid">
-    <div class="footer-brand"><a class="brand" href="/"><img src="/assets/logo.png" alt="HD Events" width="130" height="65"></a>
-      <p>Event AV hire, AV delivery by technicians, and custom-built digital lecterns. Sound, screens and lighting, supplied and run by our own team across London and the UK.</p></div>
+    <div class="footer-brand"><a class="brand" href="/"><img src="/assets/logo-sm.webp" alt="HD Events" width="130" height="65"></a>
+      <p>Event AV hire, AV delivery by technicians, and custom-built digital lecterns. Sound, screens and lighting, supplied and run by our own team from our base in Neath, South Wales, to London and across the UK.</p></div>
     <div><h2>Services</h2><ul>{svc}</ul></div>
     <div><h2>Contact</h2><ul><li><a href="tel:{PHONE_LINK}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp us ↗</a></li><li><a href="{QUOTE}" data-enquiry>Request a quote ↗</a></li><li><a href="/contact">All contact options</a></li></ul></div>
-    <div><h2>Follow</h2><ul><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="/events">Upcoming events</a></li></ul></div>
+    <div><h2>Follow</h2><ul><li><a href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">Google reviews ↗</a></li><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook ↗</a></li><li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube ↗</a></li><li><a href="/events">Upcoming events</a></li></ul></div>
   </div>
-  <div class="footer-base"><span>© {datetime.date.today().year} HD Events · Corporate audio visual hire · London &amp; nationwide</span><span class="footer-links"><a href="/privacy">Privacy &amp; cookies</a><a href="https://hq.hd-events.co.uk/">Staff &amp; crew login</a><a href="#">Back to top ↑</a></span></div>
+  <div class="footer-base"><span>© {datetime.date.today().year} HD Events · Corporate audio visual hire · South Wales, London &amp; nationwide</span><span class="footer-links"><a href="/privacy">Privacy &amp; cookies</a><a href="https://hq.hd-events.co.uk/">Staff &amp; crew login</a><a href="#">Back to top ↑</a></span></div>
 </footer>'''
 
 
@@ -119,7 +118,7 @@ def social(title, desc, page_url, image):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{page_url}">
-<meta property="og:image" content="{SITE}/assets/{image}">
+<meta property="og:image" content="{SITE}/assets/{image or 'live-audience.jpg'}">
 <meta name="twitter:card" content="summary_large_image">'''
 
 
@@ -300,7 +299,7 @@ def service_page(slug, p):
          "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": page_url + "#service"}, "primaryImageOfPage": SITE + "/assets/" + p["hero"],
          "dateModified": TODAY, "inLanguage": "en-GB"},
         {"@type": "Service", "@id": page_url + "#service", "name": crumb_name, "serviceType": p["service_type"], "description": p["description"],
-         "provider": {"@id": ORG_ID}, "areaServed": {"@type": "City", "name": p["area"]} if p.get("area") else ORG["areaServed"], "url": page_url,
+         "provider": {"@id": ORG_ID}, "areaServed": {"@type": "AdministrativeArea" if p["area"] == "South Wales" else "City", "name": p["area"]} if p.get("area") else ORG["areaServed"], "url": page_url,
          "hasOfferCatalog": {"@type": "OfferCatalog", "name": p["services_title"],
                              "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": t, "description": d}} for t, d in p["services"]]},
          **({"offers": offers} if offers else {})},
@@ -984,9 +983,9 @@ def main():
     bots = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended", "DuckDuckBot"]
     write("robots.txt", "# HD Events welcomes search engines and AI assistants.\nUser-agent: *\nAllow: /\n\n" +
           "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {SITE}/sitemap.xml\n")
-    llms = [f"# HD Events\n\n> Corporate audio visual hire and technical event production across London and the UK. HD Events supplies, installs and operates sound systems, wireless microphones, presentation and relay screens, lighting and custom-built digital lecterns for conferences, AGMs, awards ceremonies, gala dinners, live entertainment and festivals.\n",
+    llms = [f"# HD Events\n\n> Corporate audio visual hire and technical event production, based in Neath, South Wales, working across South Wales, London and the UK. HD Events supplies, installs and operates sound systems, wireless microphones, presentation and relay screens, lighting and custom-built digital lecterns for conferences, AGMs, awards ceremonies, gala dinners, live entertainment and festivals.\n",
             "\n## Key facts\n",
-            "- Coverage: London-focused, delivering events nationwide across the UK.\n",
+            "- Based in Neath, South Wales. Coverage: South Wales (Swansea, Neath, Port Talbot, Cardiff and surrounding areas), London, and events nationwide across the UK.\n",
             "- Equipment brands: " + ", ".join(BRANDS) + ".\n",
             "- Corporate packages from £500 (Speaker Essentials: lectern with microphone, two Sennheiser wireless mics, compact PA, laptop audio connection, delivery, setup and collection; up to 150 guests).\n",
             "- Custom digital lecterns built to specification from £1,465, or hire from £250 per day plus delivery.\n",

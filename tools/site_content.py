@@ -11,6 +11,10 @@ PHONE_LINK = "+447487650010"
 EMAIL = "hello@hd-events.co.uk"
 WHATSAPP = "https://wa.me/447487650010"
 INSTAGRAM = "https://www.instagram.com/hdeventsuk"
+FACEBOOK = "https://www.facebook.com/hdeventsuk"
+LINKEDIN = "https://www.linkedin.com/company/hdevents"
+YOUTUBE = "https://www.youtube.com/channel/UCNt4qVj8R3_70i_v39LEZCw"
+GOOGLE_REVIEWS = "https://g.page/r/CTJZsE6LD8pXEBM"
 QUOTE = "https://676968.17hats.com/p#/embed/krssknhxgstpsxdddgbvbkxnfgbbfvtz"
 BRANDS = ["Sennheiser", "sE Electronics", "Allen & Heath", "Yamaha", "KV2 Audio", "NEXO"]
 
@@ -27,6 +31,7 @@ MENU = [
     ("More", [
         ("AV installations", "av-installations", "Bespoke fixed sound, lighting and display systems"),
         ("Event planning & licensing", "event-planning", "Planning, licensing, risk and compliance"),
+        ("AV hire in South Wales", "av-hire-south-wales", "Swansea, Neath, Port Talbot, Cardiff and beyond"),
         ("AV hire in London", "av-hire-london", "Sound, screens, lecterns and crew for London events"),
         ("Digital lectern buyer's guide", "digital-lectern-guide", "Costs, specs and buy-or-hire advice"),
         ("PA repairs", "pa-repairs", "Fault-finding and repairs for PA equipment"),
@@ -300,7 +305,7 @@ PAGES["av-installations"] = dict(
     description="Bespoke AV installations for venues, churches, schools and offices: fixed sound, hearing loops, lighting, screens and control, with maintenance.",
     nav="More",
     eyebrow="FIXED AV INSTALLATIONS · DESIGN, INSTALL, SUPPORT",
-    h1="Built for<br><span>your space.</span>",
+    h1="AV installation for venues,<br><span>churches &amp; schools.</span>",
     lead="Specialist design and installation of sound, lighting, video and hearing loop systems for venues, churches, schools, hotels and offices. Discreet, high-performing systems with custom controls anyone can use, installed by our own engineers and backed by maintenance and support.",
     hero="allen-heath-night.jpg",
     hero_alt="Allen & Heath console and wireless system in a historic venue",
@@ -399,7 +404,7 @@ PAGES["pa-repairs"] = dict(
     description="Repairs for most PA equipment: speakers, amplifiers, mixers and microphones. Send the make, model and fault and we will advise on next steps.",
     nav="More",
     eyebrow="PA REPAIRS",
-    h1="Get your<br><span>sound back.</span>",
+    h1="PA repairs:<br><span>speakers, amps &amp; mixers.</span>",
     lead="Repairs for most PA-related equipment. Send us the make, model and a description of the fault, and we will tell you whether we can help and what to do next.",
     hero="sennheiser-rack.jpg",
     hero_alt="Rack of Sennheiser wireless receivers",
@@ -528,6 +533,54 @@ PAGES["av-hire-london"] = dict(
     service_type="Audio visual equipment hire in London",
     area="London",
     hero_actions=[("Get a London quote", "QUOTE", "↗"), ("WhatsApp us", "WHATSAPP", "↗")],
+)
+
+PAGES["av-hire-south-wales"] = dict(
+    short="AV hire in South Wales",
+    title="AV Hire South Wales | Swansea, Neath & Cardiff | HD Events",
+    description="Event AV hire from our base in Neath: sound, mics, screens, lighting and digital lecterns for Swansea, Port Talbot, Cardiff and South Wales. From £500.",
+    nav=None,
+    eyebrow="EVENT AV HIRE · SOUTH WALES",
+    h1="AV hire in South Wales,<br><span>from our base in Neath.</span>",
+    lead="Sound systems, wireless microphones, screens, lighting and digital lecterns for events across South Wales, delivered, set up and run by our own technicians. Event packages from £500, AV delivery from £85 each way, and clear itemised quotes.",
+    hero="stadium-mic.jpg",
+    hero_alt="sE Electronics microphone pitchside at the Swansea.com Stadium",
+    price="South Wales event packages from <b>£500</b>",
+    intro_title="Local to Swansea, Neath and Port Talbot.",
+    intro=[
+        "HD Events is based in Neath, so South Wales is home ground. We supply and run audio visual equipment for conferences, AGMs, awards dinners, concerts, church events, sports events and festivals in Swansea, Neath, Port Talbot, Bridgend, Llanelli, Cardiff and the surrounding towns, and further afield to Bristol and across the UK.",
+        "Our work in the area includes custom-built digital lecterns for the Brangwyn Hall in Swansea, pitchside audio at the Swansea.com Stadium, and concerts in churches and theatres. The same team plans the kit, delivers it, sets it up and stays to run it, so you have one point of contact from quote to pack-down.",
+        "Because we are local, we can visit the venue beforehand, deliver and set up early, and collect the same night.",
+    ],
+    services_title="What we supply for South Wales events",
+    services=[
+        ("Sound reinforcement & microphone packages", "Speech and music sound systems from NEXO, KV2 Audio, Allen & Heath and Yamaha, with Sennheiser handheld, lapel and headset microphones."),
+        ("Presentation & display systems", "Presentation and relay screens, confidence monitors and slide playback, so every guest sees clearly and presenters stay on track."),
+        ("Digital lecterns", "Our own custom-built digital lecterns with full-height screens for your branding, available to hire from £250 a day plus delivery."),
+        ("Integrated lighting", "Stage, presenter and atmosphere lighting for halls, churches, theatres and marquees."),
+        ("AV delivery by technicians", "Delivery and collection from £85 each way by working AV technicians, who can set up, stay on as crew and collect the same night."),
+        ("Dry hire", "PA, mixing desks, microphones and lighting for bands, crews and venues that have their own operators."),
+    ],
+    events=["Conferences & AGMs", "Awards dinners", "Concerts & church events", "Sports events", "Festivals", "Weddings & parties", "Hotels & venues", "Production companies"],
+    gallery=[("cathedral-show.jpg", "Candlelit concert in a cathedral with HD Events sound and lighting"),
+             ("lectern-studio-hall.jpg", "HD Events custom digital lectern"),
+             ("outdoor-stage.jpg", "Outdoor stage with live band and HD Events KV2 Audio ES1.0 PA")],
+    packages=True,
+    facts=[("Based in Neath", "South Wales"), ("From £500", "event packages"), ("From £85", "AV delivery each way"), ("Own technicians", "set up and run it")],
+    faqs=[
+        ("Where are you based?", "HD Events is based in Neath, South Wales. We cover Swansea, Neath, Port Talbot, Bridgend, Llanelli, Cardiff and the surrounding area, and also work in Bristol, London and across the UK."),
+        ("How much does AV hire cost in South Wales?", "Our Speaker Essentials package starts from £500 and covers a lectern with microphone, two Sennheiser wireless microphones, a compact PA, a laptop audio connection, and delivery, setup and collection for up to 150 guests. Larger events are quoted individually with every item listed. Prices exclude VAT."),
+        ("Do you supply AV for conferences in Swansea and Cardiff?", "Yes. For conferences and AGMs we supply speech sound systems, Sennheiser wireless microphones for presenters and panel Q&A, presentation and relay screens, confidence monitors, stage lighting and digital lecterns, with a technician running the day."),
+        ("Can I hire a digital lectern in South Wales?", "Yes. Our custom digital lecterns can be hired from £250 per day plus delivery, on their own or as part of a full AV package. We also design and build lecterns to buy, including for the Brangwyn Hall in Swansea."),
+        ("Can you visit the venue before the event?", "Yes. Because we are local, we can usually visit a South Wales venue beforehand to check power, access and the room, then recommend a setup."),
+        ("Do you hire PA equipment without a technician?", "Yes. Our dry hire range covers PA, mixing desks, microphones and lighting for bands, crews and venues with their own operators."),
+        ("How do I book AV for an event in South Wales?", "Send us the date, venue, number of guests and what is happening on the day, by the enquiry form, WhatsApp or phone. We reply with a recommended setup and an itemised quote."),
+    ],
+    related=["corporate-av-hire", "awards-gala-dinners", "dry-hire", "digital-lecterns"],
+    lectern_promo="lectern-studio-hall.jpg",
+    service_type="Audio visual equipment hire in South Wales",
+    area="South Wales",
+    hero_actions=[("Get a quote", "QUOTE", "↗"), ("WhatsApp us", "WHATSAPP", "↗")],
 )
 
 PAGES["digital-lectern-guide"] = dict(
