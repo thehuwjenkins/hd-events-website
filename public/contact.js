@@ -1,11 +1,43 @@
 const enquiryForm = document.getElementById('enquiry');
+const inlineForm = document.getElementById('enquire');
 document.querySelectorAll('[data-enquiry]').forEach(link => {
   link.addEventListener('click', event => {
     event.preventDefault();
+    // On the contact page the form is already on the page: scroll to it instead of opening a pop-up.
+    if (inlineForm) { inlineForm.scrollIntoView({behavior: 'smooth'}); inlineForm.querySelector('input')?.focus({preventScroll: true}); return; }
+    const spec = document.getElementById('lxSpec'), msg = enquiryForm.querySelector('textarea[name="message"]');
+    if (spec && spec.value && msg && !msg.value) { msg.value = 'My lectern build:\n' + spec.value; enquiryForm.querySelector('select[name="type"]').value = 'Digital lectern'; }
     enquiryForm.showModal();
   });
 });
 document.getElementById('close-enquiry').onclick = () => enquiryForm.close();
+
+// Enquiry forms (pop-up and contact page) go straight to HQ, which emails us and files the enquiry.
+document.querySelectorAll('form.enq-form').forEach(form => {
+  const status = form.querySelector('.enq-status'), button = form.querySelector('button[type="submit"]');
+  const say = (text, bad) => { status.textContent = text; status.classList.toggle('bad', !!bad); };
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const f = Object.fromEntries(new FormData(form));
+    form.classList.add('checked');
+    if (!f.name.trim() || !form.email.checkValidity() || !f.email.trim()) return say('Please add your name and a valid email address.', true);
+    if (!f.message.trim() && !f.date) return say('Please tell us the date or a little about your event.', true);
+    button.disabled = true; say('Sending…');
+    try {
+      const r = await fetch(form.action, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({...f, page: location.pathname})});
+      const body = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(body.error || 'Something went wrong.');
+      form.innerHTML = '<div class="enq-done"><h3>Thank you, ' + f.name.trim().split(' ')[0].replace(/[<>&"]/g, '') + '.</h3><p>Your enquiry is with us. We usually reply the same day by email. If it\'s urgent, call or WhatsApp us on 07487 650010.</p></div>';
+      if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', {form: 'enquiry'});
+    } catch (err) {
+      button.disabled = false;
+      const body = encodeURIComponent(['Name: ' + f.name, 'Phone: ' + f.phone, 'Company: ' + f.company, 'For: ' + f.type, 'Date: ' + f.date, 'Venue: ' + f.venue, 'Guests: ' + f.guests, '', f.message].join('\n'));
+      status.innerHTML = '';
+      status.classList.add('bad');
+      status.append(err.message + ' ', Object.assign(document.createElement('a'), {href: 'mailto:hello@hd-events.co.uk?subject=' + encodeURIComponent('Enquiry: ' + f.name) + '&body=' + body, textContent: 'Send it by email instead'}), '.');
+    }
+  });
+});
 
 
 // Google Analytics and Google Ads (WhatsApp click measurement). Nothing from Google loads until the visitor

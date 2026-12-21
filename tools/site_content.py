@@ -15,7 +15,8 @@ FACEBOOK = "https://www.facebook.com/hdeventsuk"
 LINKEDIN = "https://www.linkedin.com/company/hdevents"
 YOUTUBE = "https://www.youtube.com/channel/UCNt4qVj8R3_70i_v39LEZCw"
 GOOGLE_REVIEWS = "https://g.page/r/CTJZsE6LD8pXEBM"
-QUOTE = "https://676968.17hats.com/p#/embed/krssknhxgstpsxdddgbvbkxnfgbbfvtz"
+QUOTE = "/contact#enquire"  # opens the on-page enquiry form (sent to HQ at ENQUIRY_URL)
+ENQUIRY_URL = "https://hq.hd-events.co.uk/q/enquiry"
 BRANDS = ["Sennheiser", "sE Electronics", "Allen & Heath", "Yamaha", "KV2 Audio", "NEXO"]
 
 # Top menu: (label, slug) or (label, [(label, slug, short description)])

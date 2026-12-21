@@ -460,3 +460,24 @@ a.in-text:hover { color: var(--cyan); }
 .g-badge:hover { opacity: .85; transform: translateY(-1px); }
 .g-logo { width: 28px; height: 28px; flex-shrink: 0; }
 .g-stars { color: #fbbc05; font-size: 24px; line-height: 1; letter-spacing: 3px; }
+
+/* Enquiry form (pop-up and contact page) */
+.enq-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.enq-form .dq-step { margin-bottom: 16px; }
+.enq-form .dq-send { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+.enq-form .dq-send .hint { margin: 0; color: #a3a3b2; font-size: 13.5px; }
+.enq-form .dq-send .hint.bad { color: #ffb4a8; }
+.enq-form .dq-send .hint a { color: inherit; text-decoration: underline; }
+.enq-form button[disabled] { opacity: .6; cursor: progress; }
+.enq-done h3 { font-size: 24px; font-weight: 400; margin: 0 0 8px; }
+.enq-done p { color: #c9c9d4; line-height: 1.6; margin: 0; }
+
+.ct-form { padding: 40px 24px 20px; display: flex; justify-content: center; }
+@media (max-width: 760px) { .ct-form .dq-wrap { grid-template-columns: 1fr; gap: 24px; } .ct-form .dq-side { position: static; } .enq-form .dq-step { grid-template-columns: 1fr; } }
+dialog#enquiry { background: #0b0c14; color: #f2f2f0; border-color: #ffffff22; padding: 24px; }
+dialog#enquiry .dialog-head button { color: #f2f2f0; cursor: pointer; }
+dialog#enquiry > p { color: #b9b9c6; }
+dialog#enquiry .enq-form { padding: 0; margin: 16px 0; background: none; border: 0; box-shadow: none; }
+dialog#enquiry .enq-form::before { display: none; }
+dialog#enquiry .dialog-contact a { color: #d8d8e0; }
+@media (max-width: 760px) { dialog#enquiry { padding: 18px 16px; } }

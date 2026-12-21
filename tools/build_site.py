@@ -91,7 +91,23 @@ def footer():
 
 
 WHATSAPP_BUTTON = f'<a class="wa-fixed" href="{WHATSAPP}" aria-label="Message HD Events on WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="white" stroke-width="2" d="M5 22a12 12 0 1 1 5 5l-7 2z"/><path fill="white" d="M11 9c-2 0-3 2-2 5 2 5 5 8 10 9 2 0 4-1 4-4l-4-2-2 2c-2-1-4-3-5-5l1-2-1-3z"/></svg><span>Message us</span></a>'
-DIALOG = f'<dialog id="enquiry"><div class="dialog-head"><h2>Tell us about your event.</h2><button id="close-enquiry" aria-label="Close enquiry form">×</button></div><p>Share the date, venue and what you need, and we will reply with recommendations and a quote.</p><iframe title="HD Events enquiry form" name="lc_contact_form" width="100%" height="600" src="{QUOTE}" loading="lazy"></iframe><div class="dialog-contact"><a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp us: {PHONE} ↗</a><a href="tel:{PHONE_LINK}">Call {PHONE}</a><a href="mailto:{EMAIL}">Email {EMAIL} ↗</a></div></dialog>'
+ENQ_TYPES = ['Corporate / conference', 'Awards or gala dinner', 'Live music / entertainment', 'Festival / outdoor', 'Dry hire', 'Digital lectern', 'AV delivery', 'AV installation', 'PA repair', 'Other']
+
+
+def enquiry_form(label="Enquiry form"):
+    opts = "".join(f"<option>{e(t)}</option>" for t in ENQ_TYPES)
+    return f'''<form class="dq-form enq-form" action="{ENQUIRY_URL}" method="post" aria-label="{label}" novalidate>
+  <div class="dq-step"><label class="dq-f"><span>Your name <em>*</em></span><input name="name" required maxlength="80" autocomplete="name"></label><label class="dq-f"><span>Email <em>*</em></span><input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+  <label class="dq-f"><span>Phone</span><input name="phone" type="tel" maxlength="30" autocomplete="tel"></label><label class="dq-f"><span>Company or organisation</span><input name="company" maxlength="120" autocomplete="organization"></label>
+  <label class="dq-f"><span>What is it for?</span><select name="type">{opts}</select></label><label class="dq-f"><span>Event date</span><input name="date" type="date"></label>
+  <label class="dq-f"><span>Venue or town</span><input name="venue" maxlength="160"></label><label class="dq-f"><span>Number of guests</span><input name="guests" inputmode="numeric" maxlength="20"></label>
+  <label class="dq-f wide"><span>Tell us about your event <em>*</em></span><textarea name="message" rows="4" maxlength="3000" placeholder="Times, what's happening on the day, and what you need: speeches, music, screens, lecterns, lighting, crew"></textarea></label>
+  <label class="enq-hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="dq-send"><button class="button solid" type="submit">Send enquiry <span>→</span></button><p class="hint enq-status" role="status" aria-live="polite">We reply by email, usually the same day. Fields marked * are needed.</p></div>
+</form>'''
+
+
+DIALOG = f'<dialog id="enquiry"><div class="dialog-head"><h2>Tell us about your event.</h2><button id="close-enquiry" aria-label="Close enquiry form">×</button></div><p>Share the date, venue and what you need, and we will reply with recommendations and a quote.</p>{enquiry_form()}<div class="dialog-contact"><a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp us: {PHONE} ↗</a><a href="tel:{PHONE_LINK}">Call {PHONE}</a><a href="mailto:{EMAIL}">Email {EMAIL} ↗</a></div></dialog>'
 LX_SUMMARY = '<section id="lxBuildSummary" hidden><label for="lxSpec">Your lectern build</label><textarea id="lxSpec" readonly rows="5" style="width:100%"></textarea><button type="button" id="lxCopy">Copy build details</button><p id="lxCopyStatus" aria-live="polite">Paste your build into the enquiry details below.</p></section>'
 # Google tag (GTM-T49KV83L, owned by hello@hd-events.co.uk). Everything is denied until the visitor accepts
 # the cookie banner; contact.js then loads the tag. Nothing from Google loads before consent.
@@ -411,7 +427,7 @@ def service_page(slug, p):
   </section>
 </main>
 {footer()}
-{DIALOG.replace('<iframe', LX_SUMMARY + '<iframe', 1) if p.get("lectern") else DIALOG}
+{DIALOG.replace('<form class="dq-form enq-form"', LX_SUMMARY + '<form class="dq-form enq-form"', 1) if p.get("lectern") else DIALOG}
 <script src="/contact.js"></script>
 <script src="/nav.js"></script>
 <script src="/home.js"></script>
@@ -543,7 +559,7 @@ def contact_page():
         card("💬", "WhatsApp", "The quickest way to reach us. Send photos, plans or a voice note.", WHATSAPP, "Message us ↗", ' target="_blank" rel="noopener"'),
         card("📞", "Call", PHONE, "tel:" + PHONE_LINK, "Call now →"),
         card("✉️", "Email", EMAIL, "mailto:" + EMAIL, "Send an email →"),
-        card("📝", "Request a quote", "Tell us the date, venue and what you need, and we'll send an itemised quote.", QUOTE, "Open the form ↗", " data-enquiry"),
+        card("📝", "Request a quote", "Tell us the date, venue and what you need, and we'll send an itemised quote.", "#enquire", "Fill in the form ↓"),
         card("🚐", "Book a driver", "AV delivery and collection by technicians, from £85 each way.", "/av-delivery-collection#book", "Book a driver →"),
         card("🎤", "Build a digital lectern", "Choose your screen, mic and options and see the price as you go.", "/digital-lecterns#build", "Build and price →"),
     ])
@@ -571,6 +587,7 @@ def contact_page():
     <p class="hero-sub">AV hire, delivery, digital lecterns, installations or something bespoke. Pick whichever way suits you and we'll take it from there.</p>
   </section>
   <section class="ct-grid" aria-label="Ways to contact us">{cards}</section>
+  <section class="ct-form" id="enquire" aria-labelledby="enq-title"><div class="dq-wrap"><div class="dq-side"><p class="eyebrow"><i></i> ENQUIRY FORM</p><h2 id="enq-title">Request a <span>quote.</span></h2><p>Tell us the date, the venue and what you need. We reply with a recommended setup and an itemised quote, usually the same day.</p><ul class="dq-points"><li>Clear, itemised quotes</li><li>Our own technicians set up and run it</li><li>Nothing is booked until you accept</li></ul><p class="dq-alt">Prefer to talk? <a href="tel:{PHONE_LINK}">Call {PHONE}</a></p></div>{enquiry_form("Request a quote")}</div></section>
   <section class="ct-tips" aria-labelledby="tips-title">
     <div><p class="eyebrow"><i></i> FOR THE FASTEST QUOTE</p><h2 id="tips-title">Tell us four things.</h2></div>
     <ol><li><b>When</b>The date, and rough times for setup, the event and pack-down.</li><li><b>Where</b>The venue, and anything we should know about access or power.</li><li><b>How many</b>Roughly how many guests, and how many people will speak or perform.</li><li><b>What's happening</b>Speeches, presentations, a band, awards, a festival stage. A running order or venue tech spec helps.</li></ol>
@@ -800,6 +817,7 @@ def update_home():
     s = re.sub(r"<!-- featured-event -->.*?<!-- /featured-event -->\n?", "", s, flags=re.S)
     s = re.sub(r"<header.*?</header>", lambda m: header(None) + "\n" + featured_event_banner(), s, count=1, flags=re.S)
     s = re.sub(r"<footer.*?</footer>", lambda m: footer(), s, count=1, flags=re.S)
+    s = re.sub(r'<dialog id="enquiry">.*?</dialog>', lambda m: DIALOG, s, count=1, flags=re.S)
     s = re.sub(r'<script type="application/ld\+json">.*?</script>\n', "", s, flags=re.S)
     home_graph = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "HD Events", "publisher": {"@id": ORG_ID}, "inLanguage": "en-GB"},
@@ -883,7 +901,7 @@ PRIVACY_SECTIONS = [
         "We remember your cookie choice in your browser so we don't ask again. Analytics and advertising cookies (Google) are set only if you press Accept. You can change your mind with the <b>Cookie settings</b> link at the bottom of any page.",
     ]),
     ("Who we share it with", [
-        "We don't sell your information. We use trusted services to run the business, each bound by data protection terms: Cloudflare (hosting our website and booking system, data stored in western Europe), Google (Google Workspace for email and documents and, if you accept cookies, Analytics and Ads), Stripe (card payments), 17hats (our enquiry form) and WhatsApp (if you message us there). We may share event details with a venue or supplier where needed to deliver your event, and with authorities where the law requires it.",
+        "We don't sell your information. We use trusted services to run the business, each bound by data protection terms: Cloudflare (hosting our website and booking system, data stored in western Europe), Google (Google Workspace for email and documents and, if you accept cookies, Analytics and Ads), Stripe (card payments) and WhatsApp (if you message us there). We may share event details with a venue or supplier where needed to deliver your event, and with authorities where the law requires it.",
         "Some of these providers may process data outside the UK. Where they do, they use the safeguards UK law requires, such as UK adequacy regulations or the International Data Transfer Addendum.",
     ]),
     ("How long we keep it", [
