@@ -43,6 +43,8 @@ ORG = {
     "logo": SITE + "/assets/logo.png", "image": SITE + "/assets/concorde-dinner.jpg",
     "description": "HD Events provides audio visual hire, technician-led AV delivery and collection, and custom-built digital lecterns from its base in Neath, South Wales, across South Wales, London and the UK: sound systems, wireless microphones, screens and lighting, supplied and operated by its own technical team.",
     "telephone": PHONE, "email": EMAIL,
+    "foundingDate": str(FOUNDED), "founder": {"@type": "Person", "name": FOUNDER},
+    "address": {"@type": "PostalAddress", "addressLocality": TOWN, "addressRegion": "South Wales", "addressCountry": "GB"},
     # Official profiles, so search engines connect them to this business (Google Business Profile first)
     "sameAs": [GOOGLE_REVIEWS, FACEBOOK, INSTAGRAM, LINKEDIN, YOUTUBE],
     "areaServed": [{"@type": "AdministrativeArea", "name": "South Wales"}, {"@type": "City", "name": "Swansea"}, {"@type": "City", "name": "Cardiff"}, {"@type": "City", "name": "London"}, {"@type": "Country", "name": "United Kingdom"}],
@@ -374,7 +376,7 @@ def service_page(slug, p):
       <h1 id="page-title">{p["h1"]}</h1>
       <p class="hero-sub">{e(p["lead"])}</p>
       <div class="hero-actions">{hero_actions(p)}</div>
-      <p class="hero-price">{p["price"]} · London &amp; nationwide</p>
+      <p class="hero-price">{p["price"]} · South Wales, London &amp; nationwide</p>
     </div>
   </section>
 
@@ -976,6 +978,108 @@ def stamp_assets():
                 open(path, "w", encoding="utf-8").write(s2)
 
 
+# ---------- About, Our work and case studies ----------
+def simple_page(slug, title, desc, hero, crumbs, eyebrow, h1, lead, body, graph_extra, facts=None, cta=True):
+    page_url = url(slug)
+    trail = [("Home", SITE + "/")] + [(n, url(s)) for n, s in crumbs]
+    graph = [{"@type": "WebPage", "@id": page_url + "#webpage", "url": page_url, "name": title, "description": desc,
+              "isPartOf": {"@id": SITE + "/#website"}, "primaryImageOfPage": SITE + "/assets/" + hero, "dateModified": TODAY, "inLanguage": "en-GB"},
+             {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(trail)]},
+             ORG] + graph_extra
+    crumb_html = ' <span aria-hidden="true">/</span> '.join([f'<a href="/">Home</a>'] + [f'<a href="/{s}">{e(n)}</a>' for n, s in crumbs[:-1]] + [f'<span aria-current="page">{e(crumbs[-1][0])}</span>'])
+    return f'''<!doctype html>
+<html lang="en-GB">
+<head>
+{HEAD_COMMON}
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+{social(title, desc, page_url, hero)}
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/site.css">
+{jsonld({"@context": "https://schema.org", "@graph": graph})}
+</head>
+<body class="home page">
+<a class="skip" href="#main">Skip to content</a>
+{header("More")}
+{WHATSAPP_BUTTON}
+<main id="main">
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="hero-media" aria-hidden="true"><img src="/assets/{hero}" alt=""></div>
+    <div class="hero-inner">
+      <nav class="crumbs" aria-label="Breadcrumb">{crumb_html}</nav>
+      <p class="eyebrow"><i></i> {e(eyebrow)}</p>
+      <h1 id="page-title">{h1}</h1>
+      <p class="hero-sub">{e(lead)}</p>
+      <div class="hero-actions"><a class="button solid" href="{QUOTE}" data-enquiry>Request a quote <span>→</span></a><a class="button" href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp us <span>↗</span></a></div>
+    </div>
+  </section>
+  {facts_strip(facts) if facts else ""}
+{body}
+  {f'''<section class="closing" id="contact">
+    <div class="sound-ribbon" data-ribbon="3" aria-hidden="true"><canvas></canvas></div>
+    <div class="eyebrow"><i></i> START YOUR EVENT</div>
+    <h2>Let’s plan<br><span>your next event.</span></h2>
+    <div class="closing-bottom"><p>Share the date, venue and format.<br>We’ll recommend the right setup and send a detailed quote.</p>
+      <a class="button solid" href="{QUOTE}" data-enquiry>Request a quote <span>→</span></a></div>
+  </section>''' if cta else ""}
+</main>
+{footer()}
+{DIALOG}
+<script src="/contact.js"></script>
+<script src="/nav.js"></script>
+<script src="/home.js"></script>
+<script src="/ribbons.js"></script>
+</body>
+</html>
+'''
+
+
+def about_page():
+    A = ABOUT
+    body = "".join(f'''  <section class="page-intro"><h2>{e(h)}</h2><div>{"".join(f"<p>{e(x)}</p>" for x in ps)}</div></section>\n''' for h, ps in A["sections"])
+    body += f'''  <section class="more-services" aria-labelledby="links-title"><div class="section-intro"><p class="eyebrow"><i></i> SEE MORE</p><h2 id="links-title">Our work and services.</h2></div>
+    <div class="service-cards"><a href="/our-work"><b>Our work</b><span>Case studies and recent events ↗</span></a><a href="/av-hire-south-wales"><b>AV hire in South Wales</b><span>Swansea, Neath, Port Talbot, Cardiff ↗</span></a><a href="/av-hire-london"><b>AV hire in London</b><span>Conferences, awards and launches ↗</span></a><a href="/contact"><b>Contact us</b><span>Phone, WhatsApp, email or the enquiry form ↗</span></a></div></section>\n'''
+    extra = [{"@type": "AboutPage", "@id": url("about") + "#about", "url": url("about"), "name": A["title"], "about": {"@id": ORG_ID}, "mainEntity": {"@id": ORG_ID}}]
+    return simple_page("about", A["title"], A["description"], A["hero"], [("About us", "about")], A["eyebrow"], A["h1"], A["lead"], body, extra, A["facts"])
+
+
+def case_page(c):
+    slug = "our-work/" + c["slug"]
+    built = "".join(f'<article class="svc-card"><h3>{e(t)}</h3><p>{e(d)}</p></article>' for t, d in c["built"])
+    chips = "".join(f"<li>{e(x)}</li>" for x in c["kit"])
+    gallery = "".join(f'<figure><img src="/assets/{img}" alt="{e(alt)}" loading="lazy"><figcaption>{e(alt)}</figcaption></figure>' for img, alt in c["gallery"])
+    related = "".join(f'<a href="/{r}"><b>{e(PAGES[r]["short"])}</b><span>{e(PAGES[r]["description"][:90].rsplit(" ", 1)[0])}… ↗</span></a>' for r in c["related"])
+    body = f'''  <section class="page-intro"><h2>The brief</h2><div><p><b>Client:</b> {e(c["client"])}<br><b>Service:</b> {e(c["service"])}</p><p>{e(c["brief"])}</p></div></section>
+  <section class="svc" aria-labelledby="built-title"><div class="section-intro"><p class="eyebrow"><i></i> WHAT WE BUILT</p><h2 id="built-title">The build, in detail.</h2></div>
+    <div class="svc-grid">{built}</div><ul class="event-types" aria-label="Kit supplied">{chips}</ul></section>
+  <section class="page-gallery" aria-label="Photos"><div class="gallery-row n{len(c["gallery"])}">{gallery}</div></section>
+  <section class="page-intro"><h2>Want one like it?</h2><div><p>Every HD Events lectern is built to order. Choose your screen, microphone, finish and extras in our <a class="in-text" href="/digital-lecterns#build">lectern configurator</a> and see the price as you go, or read the <a class="in-text" href="/digital-lectern-guide">digital lectern buyer's guide</a>.</p></div></section>
+  <section class="more-services" aria-labelledby="related-title"><div class="section-intro"><p class="eyebrow"><i></i> RELATED</p><h2 id="related-title">You may also like.</h2></div><div class="service-cards">{related}</div></section>
+'''
+    page_url = url(slug)
+    extra = [{"@type": "Article", "@id": page_url + "#article", "headline": c["short"] + ": case study", "description": c["description"],
+              "image": [SITE + "/assets/" + g for g, _ in c["gallery"]], "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID},
+              "dateModified": TODAY, "inLanguage": "en-GB", "mainEntityOfPage": {"@id": page_url + "#webpage"},
+              "about": [{"@type": "Place", "name": c["venue"], "address": {"@type": "PostalAddress", "addressLocality": c["town"], "addressCountry": "GB"}},
+                        {"@type": "Thing", "name": c["service"]}]}]
+    return simple_page(slug, c["title"], c["description"], c["hero"], [("Our work", "our-work"), (c["short"], slug)], c["eyebrow"], c["h1"], c["lead"], body, extra)
+
+
+def work_page():
+    title = "Our Work | Case Studies & Recent Events | HD Events"
+    desc = "Case studies and recent events from HD Events: custom digital lecterns for the Brangwyn Hall, a dinner beneath Concorde, conferences, stadiums and festivals."
+    cases = "".join(f'''<a class="work-case" href="/our-work/{c["slug"]}"><img src="/assets/{c["card_img"]}" alt="{e(c["gallery"][-1][1])}" loading="lazy"><span class="eyebrow">CASE STUDY</span><b>{e(c["short"])}</b><span>{e(c["lead"])}</span><span class="ct-go">Read the case study →</span></a>''' for c in CASE_STUDIES)
+    work = "".join(f'''<figure class="work-item"><img src="/assets/{img}" alt="{e(d)}" loading="lazy"><figcaption><b>{e(t)}</b>{e(d)} <a class="in-text" href="/{link}">{e(PAGES[link]["short"])} →</a></figcaption></figure>''' for img, t, d, link in WORK)
+    body = f'''  <section class="work-cases" aria-labelledby="cases-title"><div class="section-intro"><p class="eyebrow"><i></i> CASE STUDIES</p><h2 id="cases-title">How we built it.</h2></div><div class="work-case-grid">{cases}</div></section>
+  <section class="work-recent" aria-labelledby="recent-title"><div class="section-intro"><p class="eyebrow"><i></i> RECENT EVENTS</p><h2 id="recent-title">Where we've worked.</h2></div><div class="work-grid">{work}</div></section>
+'''
+    extra = [{"@type": "CollectionPage", "@id": url("our-work") + "#collection", "url": url("our-work"), "name": title,
+              "hasPart": [{"@type": "Article", "@id": url("our-work/" + c["slug"]) + "#article", "url": url("our-work/" + c["slug"]), "headline": c["short"] + ": case study"} for c in CASE_STUDIES]}]
+    return simple_page("our-work", title, desc, "concorde-dinner-wide.jpg", [("Our work", "our-work")], "OUR WORK", "Our work,<br><span>case by case.</span>",
+                       "Custom digital lecterns, corporate dinners, conferences, concerts, stadium and festival events: a look at what we have built and run.", body, extra)
+
+
 def main():
     update_home()
     for slug, p in PAGES.items():
@@ -983,6 +1087,11 @@ def main():
     write("events.html", events_page())
     write("contact.html", contact_page())
     write("privacy.html", privacy_page())
+    write("about.html", about_page())
+    write("our-work.html", work_page())
+    os.makedirs(os.path.join(ROOT, "our-work"), exist_ok=True)
+    for c in CASE_STUDIES:
+        write("our-work/" + c["slug"] + ".html", case_page(c))
     os.makedirs(os.path.join(ROOT, "events"), exist_ok=True)
     for ev in EVENTS:
         if ev.get("slug"):
@@ -995,7 +1104,7 @@ def main():
     stamp_assets()
     write("_redirects", "".join(f"{a} {b} 301\n" for a, b in REDIRECTS.items()))
     write("_headers", "/assets/*\n  Cache-Control: public, max-age=2592000\n/*.css\n  Cache-Control: public, max-age=86400\n/*.js\n  Cache-Control: public, max-age=86400\n")
-    urls = [("", "1.0")] + [(s, "0.9" if PAGES[s]["nav"] != "More" else "0.6") for s in PAGES] + [("events", "0.8"), ("contact", "0.7"), ("privacy", "0.3")] + [("events/" + ev["slug"], "0.7") for ev in EVENTS if ev.get("slug")]
+    urls = [("", "1.0")] + [(s, "0.9" if PAGES[s]["nav"] != "More" else "0.6") for s in PAGES] + [("events", "0.8"), ("contact", "0.7"), ("about", "0.7"), ("our-work", "0.7")] + [("our-work/" + c["slug"], "0.6") for c in CASE_STUDIES] + [("privacy", "0.3")] + [("events/" + ev["slug"], "0.7") for ev in EVENTS if ev.get("slug")]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{url(s)}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n" for s, pr in urls) + "</urlset>\n")
     bots = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended", "DuckDuckBot"]
@@ -1003,10 +1112,12 @@ def main():
           "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {SITE}/sitemap.xml\n")
     llms = [f"# HD Events\n\n> Corporate audio visual hire and technical event production, based in Neath, South Wales, working across South Wales, London and the UK. HD Events supplies, installs and operates sound systems, wireless microphones, presentation and relay screens, lighting and custom-built digital lecterns for conferences, AGMs, awards ceremonies, gala dinners, live entertainment and festivals.\n",
             "\n## Key facts\n",
+            f"- HD Events was started in {FOUNDED} by {FOUNDER}. It holds public liability insurance and its electrical equipment is PAT tested. About: {url('about')} · Case studies: {url('our-work')}\n",
             "- Based in Neath, South Wales. Coverage: South Wales (Swansea, Neath, Port Talbot, Cardiff and surrounding areas), London, and events nationwide across the UK.\n",
             "- Equipment brands: " + ", ".join(BRANDS) + ".\n",
             "- Corporate packages from £500 (Speaker Essentials: lectern with microphone, two Sennheiser wireless mics, compact PA, laptop audio connection, delivery, setup and collection; up to 150 guests).\n",
             "- Custom digital lecterns built to specification from £1,465, or hire from £250 per day plus delivery.\n",
+            "- Guide prices: full stage infrastructure from £750; event crew from £300 per day; AV delivery from £85 each way.\n",
             "- Recent work includes a corporate dinner beneath Concorde, custom digital lecterns for the Brangwyn Hall in Swansea, concerts in cathedrals and theatres, and stadium and festival events.\n",
             f"- Contact: {PHONE} · {EMAIL} · WhatsApp {WHATSAPP}\n",
             "\n## Digital lecterns (hire, sale and custom builds)\n",

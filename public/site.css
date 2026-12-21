@@ -481,3 +481,20 @@ dialog#enquiry .enq-form { padding: 0; margin: 16px 0; background: none; border:
 dialog#enquiry .enq-form::before { display: none; }
 dialog#enquiry .dialog-contact a { color: #d8d8e0; }
 @media (max-width: 760px) { dialog#enquiry { padding: 18px 16px; } }
+
+/* Our work and case studies */
+.work-cases, .work-recent { padding: 60px 24px; max-width: 1240px; margin: 0 auto; }
+.work-case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+.work-case { display: grid; gap: 10px; padding: 0 0 22px; border-radius: 20px; overflow: hidden; background: linear-gradient(160deg, #11122b, #0b0c14); border: 1px solid #ffffff14; color: inherit; text-decoration: none; }
+.work-case img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.work-case > :not(img) { padding: 0 22px; }
+.work-case b { font-size: 22px; font-weight: 400; }
+.work-case span { color: #b9b9c6; line-height: 1.6; }
+.work-case .ct-go { color: var(--cyan); }
+.work-case:hover { border-color: #00eeed66; }
+.work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+.work-item { margin: 0; }
+.work-item img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; }
+.work-item figcaption { color: #b9b9c6; line-height: 1.6; font-size: 15px; margin-top: 10px; }
+.work-item figcaption b { display: block; color: #f2f2f0; font-weight: 500; font-size: 17px; }
+.page-gallery figcaption { color: #9c9cab; font-size: 13.5px; margin-top: 8px; }

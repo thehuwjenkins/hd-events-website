@@ -36,7 +36,8 @@ MENU = [
         ("AV hire in London", "av-hire-london", "Sound, screens, lecterns and crew for London events"),
         ("Digital lectern buyer's guide", "digital-lectern-guide", "Costs, specs and buy-or-hire advice"),
         ("PA repairs", "pa-repairs", "Fault-finding and repairs for PA equipment"),
-        ("Our work", "/#work", "Recent events and venues"),
+        ("About us", "about", "Who we are, since 2019"),
+        ("Our work", "our-work", "Case studies, recent events and venues"),
         ("Contact us", "contact", "Phone, WhatsApp, email and quotes"),
     ]),
 ]
@@ -54,6 +55,7 @@ PAGES["corporate-av-hire"] = dict(
     hero="corporate-panel-foh.jpg",
     hero_alt="Corporate panel discussion seen from the HD Events sound and video control desk",
     price="Corporate packages from <b>£500</b>",
+    facts=[("From £500", "corporate AV packages"), ("Crew from £300", "per day"), ("Own technicians", "set up and run it"), ("Insured", "and PAT tested")],
     intro_title="Technical production that lets your content lead.",
     intro=[
         "Corporate audiences notice when the technology fails and rarely when it works. Our job is to make sure the only thing people remember is your message: a presenter who can be heard at the back of the room, slides that are sharp on every screen, and a programme that runs to time.",
@@ -96,7 +98,8 @@ PAGES["awards-gala-dinners"] = dict(
     lead="Technical production for awards ceremonies, gala dinners and charity balls. From the welcome speech and the winners' walk-up to the after-dinner entertainment and the last dance, we make sure every moment lands.",
     hero="concorde-dinner.jpg",
     hero_alt="Gala dinner set for hundreds of guests beneath Concorde, with HD Events stage, PA and lighting",
-    price="Bespoke packages, quoted for your event",
+    price="Awards &amp; gala packages from <b>£500</b>",
+    facts=[("From £500", "awards & gala packages"), ("Crew from £300", "per day"), ("Own technicians", "set up and run it"), ("Insured", "and PAT tested")],
     intro_title="One technical team, from first course to final song.",
     intro=[
         "An awards night moves quickly between very different moments: speeches over dinner, a host on stage, winners walking up to music, sponsor videos, and a band or DJ to finish. We design one system that handles all of it, so the evening flows without changeovers or surprises.",
@@ -138,7 +141,8 @@ PAGES["live-entertainment"] = dict(
     lead="Audio, lighting and visual production for concerts, live music, theatre and touring productions. From intimate acoustic sessions in historic venues to large auditoriums, we bring the technical detail that lets performers shine.",
     hero="cathedral-show.jpg",
     hero_alt="Candlelit concert in a cathedral with HD Events sound and lighting",
-    price="Production quoted for your show",
+    price="Full stage infrastructure from <b>£750</b>",
+    facts=[("From £750", "full stage infrastructure"), ("Crew from £300", "per day"), ("Own technicians", "set up and run it"), ("Insured", "and PAT tested")],
     intro_title="Production that serves the performance.",
     intro=[
         "Great live sound is about more than volume. It is about clarity, balance and a system that suits the room, whether that is a cathedral, a theatre or a stadium. We specify and engineer every show to sound natural for the audience and comfortable for the performers.",
@@ -178,7 +182,8 @@ PAGES["festivals-outdoor-events"] = dict(
     lead="Sound, lighting and stage production for festivals, outdoor concerts, community events and sports venues. Systems designed for your site, crewed by people who know outdoor events, with planning and licensing support if you need it.",
     hero="festival-stage-night.jpg",
     hero_alt="Festival headline show at night with blue stage lighting",
-    price="Production quoted for your site",
+    price="Full stage infrastructure from <b>£750</b>",
+    facts=[("From £750", "full stage infrastructure"), ("Crew from £300", "per day"), ("Own technicians", "set up and run it"), ("Insured", "and PAT tested")],
     intro_title="Built for the site, the crowd and the weather.",
     intro=[
         "Outdoor events bring challenges indoor shows never face: distance, wind, neighbours, power and the British weather. We design each system for your site and audience, with KV2 Audio and NEXO systems that deliver clear, even coverage without disturbing the neighbourhood.",
@@ -640,6 +645,7 @@ PAGES["digital-lectern-guide"] = dict(
 
 # Old addresses that should send visitors (and search engines) to the new pages.
 REDIRECTS = {
+    "/reviews": GOOGLE_REVIEWS,
     "/pa-hire.html": "/dry-hire",
     "/pa-hire": "/dry-hire",
     "/lecterns.html": "/digital-lecterns",
@@ -802,4 +808,79 @@ EVENTS = [
             "Tickets are not on sale yet. Follow @hdeventsuk to hear first when they are released.",
         ],
     ),
+]
+
+
+# ---------- About, Our work and case studies ----------
+FOUNDED = 2019
+FOUNDER = "Huw Jenkins"
+TOWN = "Neath"
+
+ABOUT = dict(
+    title="About HD Events | AV Hire & Production, Neath",
+    description="HD Events is an AV hire and event production company run by Huw Jenkins, based in Neath, South Wales since 2019. Insured, PAT tested, UK-wide.",
+    eyebrow="ABOUT HD EVENTS",
+    h1="About<br><span>HD Events.</span>",
+    lead="HD Events is an audio visual hire and event production company based in Neath, South Wales. We have been supplying and running sound, screens, lighting and digital lecterns for events since 2019.",
+    hero="live-audience.jpg",
+    sections=[
+        ("Who we are", [
+            "HD Events was started in 2019 by Huw Jenkins and is run from our base in Neath, South Wales. We work across South Wales, in London and across the rest of the UK.",
+            "We are a hands-on team: the people who plan your event are the same people who deliver the equipment, set it up and run it on the day. That means one point of contact from the first quote to the final pack-down.",
+            "There are other businesses with similar names. This HD Events is the audio visual hire, event production and digital lectern company at hd-events.co.uk, based in Neath.",
+        ]),
+        ("What we do", [
+            "Corporate AV for conferences, AGMs, awards dinners and gala nights; sound, lighting and staging for live music, theatre and festivals; dry hire for crews and venues; AV delivery and collection by technicians; fixed AV installations; PA repairs; and custom-built digital lecterns, designed and built in the UK.",
+            "We supply professional equipment from brands including " + ", ".join(BRANDS[:-1]) + " and " + BRANDS[-1] + ".",
+        ]),
+        ("Insured and safety-checked", [
+            "We hold public liability insurance, and our electrical equipment is PAT tested. Insurance and PAT certificates are available for your venue or event safety file.",
+            "We can also help with event planning, risk assessments and licensing on larger events.",
+        ]),
+    ],
+    facts=[("Since 2019", "supplying event AV"), ("Neath", "South Wales base"), ("Insured", "public liability"), ("PAT tested", "electrical equipment")],
+)
+
+CASE_STUDIES = [
+    dict(
+        slug="brangwyn-hall-digital-lecterns",
+        short="Brangwyn Hall digital lecterns",
+        title="Brangwyn Hall Digital Lecterns | Case Study | HD Events",
+        description="Case study: two custom-built digital lecterns for the Brangwyn Hall, Swansea, with 40-inch front screens, comfort monitors and branded cases.",
+        client="Brangwyn Hall, Swansea",
+        venue="Brangwyn Hall",
+        town="Swansea",
+        service="Custom digital lectern build",
+        eyebrow="CASE STUDY · DIGITAL LECTERNS",
+        h1="Brangwyn Hall:<br><span>two custom digital lecterns.</span>",
+        lead="The Brangwyn Hall in Swansea commissioned two custom-built digital lecterns from HD Events, each with a 40-inch front screen, a comfort monitor for the speaker and its own branded transport case.",
+        hero="digital-lecterns.jpg",
+        hero_alt="Two custom HD Events digital lecterns with built-in screens at the Brangwyn Hall, Swansea",
+        card_img="digital-lecterns-portrait.jpg",
+        brief="The Brangwyn Hall commissioned a matching pair of custom digital lecterns: front-facing screens for branding and speaker content, a screen for the speaker on top, built-in microphone connections, and a way to move and store them safely between events.",
+        built=[
+            ("Two matching lecterns", "Built to order as a pair, with a matte black wrap finish."),
+            ("40-inch front screens", "A front-facing 40-inch digital display in each lectern, for logos, sponsor slides, speaker names or live content."),
+            ("Comfort monitors", "A comfort monitor in both lecterns so speakers can see their slides or notes. One of the two is a touchscreen."),
+            ("Side connection panel", "Two HDMI inputs on each lectern, one for each screen, so the front display and the comfort monitor can show different content."),
+            ("One power lead", "A single powerCON input powers everything in the lectern."),
+            ("Built-in microphone wiring", "Custom XLR microphone inputs built into the lectern, wired to two XLR outputs on the side panel for the sound desk."),
+            ("Branded padded cases", "Padded transport cases with custom Brangwyn Hall branding."),
+            ("Custom wheel board", "A custom wheel board for moving each lectern, included as standard."),
+        ],
+        kit=["2 × custom digital lecterns", "2 × 40-inch front displays", "2 × comfort monitors (1 touchscreen)", "HDMI inputs per screen", "powerCON power", "Built-in XLR mic inputs with 2 XLR outputs", "Branded padded cases", "Custom wheel boards"],
+        gallery=[("digital-lecterns.jpg", "The two custom digital lecterns at the Brangwyn Hall, Swansea"),
+                 ("digital-lecterns-portrait.jpg", "The pair of HD Events digital lecterns at the Brangwyn Hall")],
+        related=["digital-lecterns", "digital-lectern-guide", "av-hire-south-wales"],
+    ),
+]
+
+# Other recent work shown on /our-work (facts only, from the photos' own descriptions).
+WORK = [
+    ("concorde-dinner.jpg", "Corporate dinner beneath Concorde", "Audio, microphones and screens for a corporate dinner for several hundred guests beneath Concorde in its hangar.", "awards-gala-dinners"),
+    ("lectern-in-use.jpg", "BNMS Autumn Meeting 2026", "An HD Events digital lectern in use at the British Nuclear Medicine Society Autumn Meeting 2026.", "corporate-av-hire"),
+    ("lectern-steel-awards.jpg", "Player Awards 2026, Brangwyn Hall", "A brushed steel digital lectern, branded for the 2026 Player Awards at the Brangwyn Hall.", "digital-lecterns"),
+    ("stadium-mic.jpg", "Swansea.com Stadium", "Pitchside audio at the Swansea.com Stadium.", "festivals-outdoor-events"),
+    ("cathedral-show.jpg", "Cathedral concert", "Sound and lighting for a candlelit concert in a cathedral.", "live-entertainment"),
+    ("festival-stage-night.jpg", "Festival headline show", "A festival headline show at night.", "festivals-outdoor-events"),
 ]
