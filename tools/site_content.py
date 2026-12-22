@@ -973,6 +973,7 @@ CASE_STUDIES = [
             ("Neath Little Theatre", "Sound and lighting for the Joe Webb Trio on Saturday night."),
             ("St David’s Church", "Sound for a full Saturday of live music, with a different act every hour."),
             ("Orchard Place Baptist Church", "Sound for Casi Wyn and her band, performing with Neath Male Voice Choir and local schoolchildren."),
+            ("The Gwyn Hall", "Sound for Larry Lamb’s Sunday afternoon of poetry and stories."),
             ("Margot’s", "Microphones and a speaker for a book launch."),
         ],
         kit=[],
