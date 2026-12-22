@@ -160,3 +160,13 @@
   .gallery figure.big { grid-column: span 2; }
   .hero-actions .button { flex: 1 1 100%; justify-content: space-between; }
 }
+
+/* Client reviews */
+.client-reviews { padding: 110px 6%; }
+.review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 32px; }
+.review-card { margin: 0; padding: 26px; border: 1px solid #ffffff17; border-radius: 16px; display: flex; flex-direction: column; }
+.review-stars { color: #fbbc05; letter-spacing: .12em; font-size: 16px; }
+.review-card blockquote { margin: 16px 0 24px; font-size: 18px; line-height: 1.55; color: var(--white); }
+.review-card figcaption { margin-top: auto; font-size: 13px; color: #9c9cab; }
+.review-card figcaption b { display: block; font-size: 15px; font-weight: 500; color: var(--white); margin-bottom: 4px; }
+@media (max-width: 900px) { .client-reviews { padding: 72px 22px; } .review-grid { grid-template-columns: 1fr; } }
