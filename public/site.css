@@ -498,3 +498,17 @@ dialog#enquiry .dialog-contact a { color: #d8d8e0; }
 .work-item figcaption { color: #b9b9c6; line-height: 1.6; font-size: 15px; margin-top: 10px; }
 .work-item figcaption b { display: block; color: #f2f2f0; font-weight: 500; font-size: 17px; }
 .page-gallery figcaption { color: #9c9cab; font-size: 13.5px; margin-top: 8px; }
+
+/* Pricing page */
+.price-table { width: 100%; border-collapse: collapse; }
+.price-table th, .price-table td { padding: 14px 0; border-bottom: 1px solid #ffffff22; text-align: left; vertical-align: top; font-weight: 400; }
+.price-table thead th { font-size: 13px; opacity: .7; }
+.price-table td, .price-table thead th:last-child { text-align: right; white-space: nowrap; padding-left: 18px; }
+.price-table td { font-weight: 700; }
+.price-table small { display: block; margin-top: 4px; opacity: .75; line-height: 1.45; }
+.price-block .hint { margin-top: 16px; }
+.footer-grid li { font-size: 14px; }
+/* More menu: two columns so it fits shorter laptop screens */
+@media (min-width: 1181px) {
+  .main-nav .has-sub .sub { display: grid; grid-template-columns: 1fr 1fr; width: 580px; }
+}

@@ -39,7 +39,7 @@ def jsonld(obj):
 
 ORG_ID = SITE + "/#organization"
 ORG = {
-    "@type": "Organization", "@id": ORG_ID, "name": "HD Events", "url": SITE + "/",
+    "@type": "LocalBusiness", "@id": ORG_ID, "name": "HD Events", "url": SITE + "/",
     "logo": SITE + "/assets/logo.png", "image": SITE + "/assets/concorde-dinner.jpg",
     "description": "HD Events provides audio visual hire, technician-led AV delivery and collection, and custom-built digital lecterns from its base in Neath, South Wales, across South Wales, London and the UK: sound systems, wireless microphones, screens and lighting, supplied and operated by its own technical team.",
     "telephone": PHONE, "email": EMAIL,
@@ -85,7 +85,7 @@ def footer():
     <div class="footer-brand"><a class="brand" href="/"><img src="/assets/logo-sm.webp" alt="HD Events" width="130" height="65"></a>
       <p>Event AV hire, AV delivery by technicians, and custom-built digital lecterns. Sound, screens and lighting, supplied and run by our own team from our base in Neath, South Wales, to London and across the UK.</p></div>
     <div><h2>Services</h2><ul>{svc}</ul></div>
-    <div><h2>Contact</h2><ul><li><a href="tel:{PHONE_LINK}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp us ↗</a></li><li><a href="{QUOTE}" data-enquiry>Request a quote ↗</a></li><li><a href="/contact">All contact options</a></li></ul></div>
+    <div><h2>Contact</h2><ul><li>HD Events, {TOWN}, South Wales</li><li><a href="tel:{PHONE_LINK}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp us ↗</a></li><li><a href="{QUOTE}" data-enquiry>Request a quote ↗</a></li><li><a href="/contact">All contact options</a></li></ul></div>
     <div><h2>Follow</h2><ul><li><a href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">Google reviews ↗</a></li><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook ↗</a></li><li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube ↗</a></li><li><a href="/events">Upcoming events</a></li></ul></div>
   </div>
   <div class="footer-base"><span>© {datetime.date.today().year} HD Events · Corporate audio visual hire · South Wales, London &amp; nationwide</span><span class="footer-links"><a href="/privacy">Privacy &amp; cookies</a><a href="https://hq.hd-events.co.uk/">Staff &amp; crew login</a><a href="#">Back to top ↑</a></span></div>
@@ -442,12 +442,12 @@ def service_page(slug, p):
 
 # ---------- Events page ----------
 CONTACT_PAGE = dict(
-    title="Contact HD Events | AV Hire Quotes | London & UK",
-    description="Get in touch with HD Events for AV hire, AV delivery, digital lecterns and installations. WhatsApp, call or email us, or send your event details for a quote.",
+    title="Contact HD Events | AV Hire in Neath, South Wales & UK",
+    description="Contact HD Events in Neath for AV hire, technicians, digital lecterns and installations across South Wales, London and the UK. Call, WhatsApp or email us.",
     faqs=[
         ("What should I include in an enquiry?", "The date and times, the venue, roughly how many guests, and what is happening on the day (speeches, a band, a presentation, an awards ceremony). If you have a running order or a venue tech spec, send that too."),
         ("How quickly will you reply?", "We reply as quickly as we can. WhatsApp is the fastest way to reach us, and you can send photos, plans or a voice note."),
-        ("Do you cover my area?", "We focus on London and cover the whole UK, including Wales, the South West, the Midlands and the North."),
+        ("Do you cover my area?", "Yes. We're based in Neath and cover all of South Wales, including Swansea, Port Talbot, Bridgend, Llanelli and Cardiff. We also work in London and travel to events across the UK."),
         ("Can I see a digital lectern before I buy?", "Get in touch and we can send photos and videos of our lecterns in use, or talk about seeing one in person."),
     ],
 )
@@ -1080,6 +1080,27 @@ def work_page():
                        "Custom digital lecterns, corporate dinners, conferences, concerts, stadium and festival events: a look at what we have built and run.", body, extra)
 
 
+def pricing_page():
+    P = PRICING
+    def table(title, note, rows):
+        body = "".join(f'<tr><th scope="row"><a class="in-text" href="{link}">{e(n)}</a><small>{e(d)}</small></th><td>{e(pr)}</td></tr>' for n, d, pr, link in rows)
+        return f'<section class="page-intro price-block"><h2>{e(title)}</h2><div><table class="price-table"><thead><tr><th scope="col">Service</th><th scope="col">Guide price</th></tr></thead><tbody>{body}</tbody></table><p class="hint">{e(note)}</p></div></section>'
+    body = "".join(table(*t) for t in P["tables"])
+    body += f'<section class="page-intro"><h2>What changes the price?</h2><div>{"".join(f"<p><b>{e(t)}.</b> {e(d)}</p>" for t, d in P["factors"])}</div></section>'
+    body += f'<section class="faq" aria-labelledby="faq-title"><div class="section-intro"><p class="eyebrow"><i></i> PRICING QUESTIONS</p><h2 id="faq-title">Prices, explained.</h2></div>{faq_html(P["faqs"])}</section>'
+    return simple_page("pricing", P["title"], P["description"], P["hero"], [("Pricing", "pricing")], P["eyebrow"], P["h1"], P["lead"], body, [faq_ld(P["faqs"])], facts=P["facts"])
+
+
+def faq_ld(faqs):
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
+
+
+def faq_page():
+    P = FAQ
+    body = "".join(f'<section class="faq" aria-label="{e(t)}"><div class="section-intro"><h2>{e(t)}</h2></div>{faq_html(qs)}</section>' for t, qs in P["groups"])
+    return simple_page("faq", P["title"], P["description"], P["hero"], [("FAQ", "faq")], P["eyebrow"], P["h1"], P["lead"], body, [faq_ld([q for _, qs in P["groups"] for q in qs])])
+
+
 def main():
     update_home()
     for slug, p in PAGES.items():
@@ -1089,6 +1110,8 @@ def main():
     write("privacy.html", privacy_page())
     write("about.html", about_page())
     write("our-work.html", work_page())
+    write("pricing.html", pricing_page())
+    write("faq.html", faq_page())
     os.makedirs(os.path.join(ROOT, "our-work"), exist_ok=True)
     for c in CASE_STUDIES:
         write("our-work/" + c["slug"] + ".html", case_page(c))
@@ -1104,7 +1127,7 @@ def main():
     stamp_assets()
     write("_redirects", "".join(f"{a} {b} 301\n" for a, b in REDIRECTS.items()))
     write("_headers", "/assets/*\n  Cache-Control: public, max-age=2592000\n/*.css\n  Cache-Control: public, max-age=86400\n/*.js\n  Cache-Control: public, max-age=86400\n")
-    urls = [("", "1.0")] + [(s, "0.9" if PAGES[s]["nav"] != "More" else "0.6") for s in PAGES] + [("events", "0.8"), ("contact", "0.7"), ("about", "0.7"), ("our-work", "0.7")] + [("our-work/" + c["slug"], "0.6") for c in CASE_STUDIES] + [("privacy", "0.3")] + [("events/" + ev["slug"], "0.7") for ev in EVENTS if ev.get("slug")]
+    urls = [("", "1.0")] + [(s, "0.9" if PAGES[s]["nav"] != "More" else "0.6") for s in PAGES] + [("events", "0.8"), ("contact", "0.7"), ("about", "0.7"), ("our-work", "0.7"), ("pricing", "0.8"), ("faq", "0.7")] + [("our-work/" + c["slug"], "0.6") for c in CASE_STUDIES] + [("privacy", "0.3")] + [("events/" + ev["slug"], "0.7") for ev in EVENTS if ev.get("slug")]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{url(s)}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n" for s, pr in urls) + "</urlset>\n")
     bots = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended", "DuckDuckBot"]
