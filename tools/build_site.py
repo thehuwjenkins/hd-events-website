@@ -1068,7 +1068,7 @@ def case_page(c):
     chips = "".join(f"<li>{e(x)}</li>" for x in c["kit"])
     gallery = "".join(f'<figure><img src="/assets/{img}" alt="{e(alt)}" loading="lazy"><figcaption>{e(alt)}</figcaption></figure>' for img, alt in c["gallery"])
     related = "".join(f'<a href="/{r}"><b>{e(PAGES[r]["short"])}</b><span>{e(PAGES[r]["description"][:90].rsplit(" ", 1)[0])}… ↗</span></a>' for r in c["related"])
-    extra_lines = "".join(f"<br><b>{label}:</b> {e(c[k])}" for label, k in (("Location", "location"), ("Years", "years")) if c.get(k))
+    extra_lines = "".join(f"<br><b>{label}:</b> {e(c[k])}" for label, k in (("Location", "location"), ("Years", "years"), ("Dates", "dates")) if c.get(k))
     chips = f'<ul class="event-types" aria-label="Kit supplied">{chips}</ul>' if chips else ""
     story = "".join(f'<section class="page-intro"><h2>{e(t)}</h2><div>{"".join(f"<p>{e(x)}</p>" for x in ps)}</div></section>' for t, ps in c.get("story", []))
     closing_title, closing_html = c.get("closing") or ("Want one like it?", """Every HD Events lectern is built to order. Choose your screen, microphone, finish and extras in our <a class="in-text" href="/digital-lecterns#build">lectern configurator</a> and see the price as you go, or read the <a class="in-text" href="/digital-lectern-guide">digital lectern buyer's guide</a>.""")
