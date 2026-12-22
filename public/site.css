@@ -527,3 +527,5 @@ dialog#enquiry .dialog-contact a { color: #d8d8e0; }
 .gallery-row.portrait figure { aspect-ratio: 3/4; }
 @media (min-width: 901px) { .gallery-row.portrait.n4 { grid-template-columns: repeat(4, 1fr); } }
 .page-gallery > .hint { margin-top: 12px; }
+
+.work-all { margin: 26px 0 0; }

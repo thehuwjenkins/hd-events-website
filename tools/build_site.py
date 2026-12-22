@@ -405,6 +405,7 @@ def service_page(slug, p):
   <div class="ribbon-divider" data-ribbon="0" aria-hidden="true"><canvas></canvas></div>
 
   {f'<section class="page-gallery" aria-label="Photos from our events"><div class="gallery-row n{len(p["gallery"])}">{gallery}</div></section>' if p["gallery"] else ""}
+  {featured_cases(p["cases_title"]) if p.get("cases_title") else ""}
 
   {packages}
   {lectern_cta}
@@ -860,6 +861,7 @@ def update_home():
     if '/nav.js' not in s:
         s = s.replace('<script src="/contact.js"></script>', '<script src="/contact.js"></script>\n<script src="/nav.js"></script>', 1)
     s = s.replace('src="assets/', 'src="/assets/')
+    s = re.sub(r"<!-- case-studies -->.*?<!-- /case-studies -->", lambda m: "<!-- case-studies -->" + featured_cases("Events we've worked on.") + "<!-- /case-studies -->", s, count=1, flags=re.S)
     open(path, "w", encoding="utf-8").write(s)
 
 
@@ -1090,10 +1092,24 @@ def case_page(c):
     return simple_page(slug, c["title"], c["description"], c["hero"], [("Our work", "our-work"), (c["short"], slug)], c["eyebrow"], c["h1"], c["lead"], body, extra)
 
 
+# Case studies shown on the home page and the Festivals page
+FEATURED_CASES = ["jopofest-festival-production", "the-barn-dance-weobley-castle", "neath-arts-festival"]
+
+
+def case_card(c):
+    return f'''<a class="work-case" href="/our-work/{c["slug"]}"><img src="/assets/{c["card_img"]}" alt="{e(c.get("hero_alt") or c["gallery"][-1][1])}" loading="lazy"><span class="eyebrow">CASE STUDY</span><b>{e(c["short"])}</b><span>{e(c["lead"])}</span><span class="ct-go">Read the case study →</span></a>'''
+
+
+def featured_cases(title):
+    by_slug = {c["slug"]: c for c in CASE_STUDIES}
+    cards = "".join(case_card(by_slug[s]) for s in FEATURED_CASES)
+    return f'''<section class="work-cases featured" aria-labelledby="fcases-title"><div class="section-intro"><p class="eyebrow"><i></i> CASE STUDIES</p><h2 id="fcases-title">{e(title)}</h2></div><div class="work-case-grid">{cards}</div><p class="work-all"><a class="in-text" href="/our-work">See all our work</a></p></section>'''
+
+
 def work_page():
     title = "Our Work | Case Studies & Recent Events | HD Events"
     desc = "Case studies and recent events from HD Events: digital lecterns for the Brangwyn Hall, JOPOFEST on Gower, a dinner beneath Concorde, conferences and stadiums."
-    cases = "".join(f'''<a class="work-case" href="/our-work/{c["slug"]}"><img src="/assets/{c["card_img"]}" alt="{e(c.get("hero_alt") or c["gallery"][-1][1])}" loading="lazy"><span class="eyebrow">CASE STUDY</span><b>{e(c["short"])}</b><span>{e(c["lead"])}</span><span class="ct-go">Read the case study →</span></a>''' for c in CASE_STUDIES)
+    cases = "".join(case_card(c) for c in CASE_STUDIES)
     work = "".join(f'''<figure class="work-item"><img src="/assets/{img}" alt="{e(d)}" loading="lazy"><figcaption><b>{e(t)}</b>{e(d)} <a class="in-text" href="/{link}">{e(PAGES[link]["short"])} →</a></figcaption></figure>''' for img, t, d, link in WORK)
     body = f'''  <section class="work-cases" aria-labelledby="cases-title"><div class="section-intro"><p class="eyebrow"><i></i> CASE STUDIES</p><h2 id="cases-title">How we built it.</h2></div><div class="work-case-grid">{cases}</div></section>
   <section class="work-recent" aria-labelledby="recent-title"><div class="section-intro"><p class="eyebrow"><i></i> RECENT EVENTS</p><h2 id="recent-title">Where we've worked.</h2></div><div class="work-grid">{work}</div></section>
@@ -1196,6 +1212,9 @@ def main():
     for ev in EVENTS:
         if ev.get("slug"):
             llms.append(f"- [{ev['title']}]({url('events/' + ev['slug'])}): {ev.get('description', '')}\n")
+    llms.append("\n## Case studies\n")
+    for c in CASE_STUDIES:
+        llms.append(f"- [{c['short']}]({url('our-work/' + c['slug'])}): {c['description'].removeprefix('Case study: ')}\n")
     write("llms.txt", "".join(llms))
 
 

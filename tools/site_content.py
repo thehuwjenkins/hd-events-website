@@ -205,6 +205,7 @@ PAGES["festivals-outdoor-events"] = dict(
     gallery=[("festival-stage-day.jpg", "Outdoor festival stage with flown speaker systems"),
              ("outdoor-stage.jpg", "Outdoor stage with KV2 Audio ES1.0 PA and live band"),
              ("stadium-mic.jpg", "sE Electronics microphone pitchside at the Swansea.com Stadium")],
+    cases_title="Festivals and events we've worked on.",
     packages=False,
     faqs=[
         ("Can you provide the full stage production for a festival?", "Yes. We can provide sound, lighting, screens, stage management and crew, and support the planning, licensing and safety side too."),
