@@ -5,8 +5,8 @@ document.querySelectorAll('[data-enquiry]').forEach(link => {
     event.preventDefault();
     // On the contact page the form is already on the page: scroll to it instead of opening a pop-up.
     if (inlineForm) { inlineForm.scrollIntoView({behavior: 'smooth'}); inlineForm.querySelector('input')?.focus({preventScroll: true}); return; }
-    const spec = document.getElementById('lxSpec'), msg = enquiryForm.querySelector('textarea[name="message"]');
-    if (spec && spec.value && msg && !msg.value) { msg.value = 'My lectern build:\n' + spec.value; enquiryForm.querySelector('select[name="type"]').value = 'Digital lectern'; }
+    // On the lectern page, attach the build if the visitor has chosen any options.
+    if (document.querySelector('.lx-config input:checked')) window.attachLecternBuild?.();
     enquiryForm.showModal();
   });
 });
@@ -19,9 +19,21 @@ document.querySelectorAll('form.enq-form').forEach(form => {
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const f = Object.fromEntries(new FormData(form));
+    // An attached lectern build goes in with the message, so it always reaches us.
+    const build = form.closest('#enquiry')?.querySelector('#lxBuildSummary:not([hidden]) #lxSpec')?.value || '';
+    form.message.required = !build;
     form.classList.add('checked');
-    if (!f.name.trim() || !form.email.checkValidity() || !f.email.trim()) return say('Please add your name and a valid email address.', true);
-    if (!f.message.trim() && !f.date) return say('Please tell us the date or a little about your event.', true);
+    const missing = [
+      !f.name.trim() && ['your name', form.elements.name],
+      (!f.email.trim() || !form.email.checkValidity()) && ['a valid email address', form.email],
+      !f.message.trim() && !build && ['a little about your event', form.message]
+    ].filter(Boolean);
+    if (missing.length) {
+      missing[0][1].focus();
+      const words = missing.map(m => m[0]);
+      return say('Please add ' + (words.length > 1 ? words.slice(0, -1).join(', ') + ' and ' : '') + words.at(-1) + '.', true);
+    }
+    if (build) f.message = ('Lectern build:\n' + build + (f.message.trim() ? '\n\n' + f.message.trim() : '')).slice(0, 3000);
     button.disabled = true; say('Sending…');
     try {
       const r = await fetch(form.action, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({...f, page: location.pathname})});

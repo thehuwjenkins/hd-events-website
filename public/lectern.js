@@ -35,24 +35,12 @@
   });
   const dialog = document.getElementById('enquiry');
   const summary = document.getElementById('lxBuildSummary');
-  const spec = document.getElementById('lxSpec');
-  const status = document.getElementById('lxCopyStatus');
-  async function copySpec() {
-    try {
-      await navigator.clipboard.writeText(spec.value);
-      status.textContent = 'Build copied. Paste it into your enquiry details below.';
-    } catch {
-      spec.focus();
-      spec.select();
-      status.textContent = 'Copy the selected build and paste it into your enquiry details below.';
-    }
-  }
-  document.getElementById('lxEnquire')?.addEventListener('click', () => {
+  // Show the build in the enquiry form. contact.js sends it with the enquiry.
+  window.attachLecternBuild = () => {
     summary.hidden = false;
-    dialog.showModal();
-    copySpec();
-  });
-  document.getElementById('lxCopy')?.addEventListener('click', copySpec);
+    dialog.querySelector('select[name="type"]').value = 'Digital lectern';
+  };
+  document.getElementById('lxEnquire')?.addEventListener('click', () => { window.attachLecternBuild(); dialog.showModal(); });
   dialog?.addEventListener('close', () => { if (summary) summary.hidden = true; });
   // On phones the total sits below a long list, so a small bar keeps it in view while choosing.
   const bar = document.getElementById('lxMini'), send = document.getElementById('lxSend');

@@ -103,14 +103,14 @@ def enquiry_form(label="Enquiry form"):
   <label class="dq-f"><span>Phone</span><input name="phone" type="tel" maxlength="30" autocomplete="tel"></label><label class="dq-f"><span>Company or organisation</span><input name="company" maxlength="120" autocomplete="organization"></label>
   <label class="dq-f"><span>What is it for?</span><select name="type">{opts}</select></label><label class="dq-f"><span>Event date</span><input name="date" type="date"></label>
   <label class="dq-f"><span>Venue or town</span><input name="venue" maxlength="160"></label><label class="dq-f"><span>Number of guests</span><input name="guests" inputmode="numeric" maxlength="20"></label>
-  <label class="dq-f wide"><span>Tell us about your event <em>*</em></span><textarea name="message" rows="4" maxlength="3000" placeholder="Times, what's happening on the day, and what you need: speeches, music, screens, lecterns, lighting, crew"></textarea></label>
+  <label class="dq-f wide"><span>Tell us about your event <em>*</em></span><textarea name="message" required rows="4" maxlength="3000" placeholder="Times, what's happening on the day, and what you need: speeches, music, screens, lecterns, lighting, crew"></textarea></label>
   <label class="enq-hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
   <div class="dq-send"><button class="button solid" type="submit">Send enquiry <span>→</span></button><p class="hint enq-status" role="status" aria-live="polite">We reply by email, usually the same day. Fields marked * are needed.</p></div>
 </form>'''
 
 
 DIALOG = f'<dialog id="enquiry"><div class="dialog-head"><h2>Tell us about your event.</h2><button id="close-enquiry" aria-label="Close enquiry form">×</button></div><p>Share the date, venue and what you need, and we will reply with recommendations and a quote.</p>{enquiry_form()}<div class="dialog-contact"><a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp us: {PHONE} ↗</a><a href="tel:{PHONE_LINK}">Call {PHONE}</a><a href="mailto:{EMAIL}">Email {EMAIL} ↗</a></div></dialog>'
-LX_SUMMARY = '<section id="lxBuildSummary" hidden><label for="lxSpec">Your lectern build</label><textarea id="lxSpec" readonly rows="5" style="width:100%"></textarea><button type="button" id="lxCopy">Copy build details</button><p id="lxCopyStatus" aria-live="polite">Paste your build into the enquiry details below.</p></section>'
+LX_SUMMARY = '<section id="lxBuildSummary" hidden><label for="lxSpec">Your lectern build</label><textarea id="lxSpec" readonly rows="5" style="width:100%"></textarea><p>This build is sent with your enquiry. Add the date, venue and whether you want to buy or hire below.</p></section>'
 # Google tag (GTM-T49KV83L, owned by hello@hd-events.co.uk). Everything is denied until the visitor accepts
 # the cookie banner; contact.js then loads the tag. Nothing from Google loads before consent.
 GOOGLE_TAG = '''<!-- Google tag: consent first, loaded by contact.js only after the visitor accepts -->
@@ -524,10 +524,10 @@ def event_jsonld(ev):
     start, end = _when(ev)
     status = (ev.get("status") or "").lower()
     place = {"@type": "Place", "name": ev.get("venue") or ev.get("town") or "", "address": ev.get("address") or ", ".join(x for x in (ev.get("venue"), ev.get("town")) if x)}
-    out = {"@type": "Event", "name": ev["title"], "startDate": start.isoformat(), "endDate": end.isoformat(),
+    out = {"@type": "Event", "name": ev["title"], "startDate": ev["start"] if len(ev["start"]) == 10 else start.isoformat(), "endDate": ev["start"] if len(ev["start"]) == 10 and not ev.get("end") else end.isoformat(),
            "eventStatus": "https://schema.org/EventCancelled" if status == "cancelled" else "https://schema.org/EventScheduled",
            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": place,
-           "description": ev.get("description", ""), "organizer": {"@id": ORG_ID}}
+           "description": ev.get("description", ""), "organizer": {"@type": "Organization", "@id": ORG_ID, "name": "HD Events", "url": SITE + "/"}}
     if ev.get("poster") or ev.get("banner"):
         out["image"] = [SITE + "/assets/" + x for x in (ev.get("poster"), ev.get("banner")) if x]
     if ev.get("slug"):
@@ -637,7 +637,7 @@ def event_page(ev):
         cta = '<span class="button ev-off" aria-disabled="true">Tickets coming soon</span>'
     maps = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(ev.get("address") or where)
     facts = [("Date", start.strftime("%A ") + str(start.day) + start.strftime(" %B %Y")),
-             ("Doors", ev["doors"]) if ev.get("doors") else ("Time", _nice_time(start)),
+             ("Doors", ev["doors"]) if ev.get("doors") else ("Time", _nice_time(start) if len(ev["start"]) > 10 else "To be announced"),
              *([("Starts", _nice_time(start).replace(":", "."))] if ev.get("doors") else []),
              ("Venue", f'{where} · <a href="{e(maps)}" target="_blank" rel="noopener">Map ↗</a>')]
     if ev.get("price"):
@@ -1107,6 +1107,20 @@ def faq_ld(faqs):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
 
 
+def not_found_page():
+    """Shown by Cloudflare for any address that doesn't exist (not_found_handling in wrangler.jsonc)."""
+    links = [("/", "Home", "Start again from the front page"), ("/corporate-av-hire", "Corporate AV hire", "Sound, screens and lighting for events"),
+             ("/digital-lecterns", "Digital lecterns", "Hire, buy or build your own"), ("/av-delivery-collection", "AV delivery", "Delivered by technicians"),
+             ("/events", "Events & tickets", "Our upcoming shows"), ("/contact", "Contact us", "Call, WhatsApp or email")]
+    cards = "".join(f'<a href="{h}"><b>{e(t)}</b><span>{e(d)} ↗</span></a>' for h, t, d in links)
+    body = f'<section class="more-services" aria-labelledby="nf-title"><div class="section-intro"><h2 id="nf-title">Try one of these.</h2></div><div class="service-cards">{cards}</div></section>'
+    page = simple_page("404", "Page not found | HD Events", "Sorry, that page doesn't exist. Find our services, events and contact details here.", "live-audience.jpg",
+                       [("Page not found", "404")], "PAGE NOT FOUND", "Sorry, that page<br><span>isn't here.</span>", "The link may be old or mistyped. Here is where most people want to go.", body, [], cta=False)
+    # An error page has no address of its own, so no canonical link or structured data
+    page = re.sub(r'<link rel="canonical"[^>]*>\n', '<meta name="robots" content="noindex">\n', page, count=1)
+    return re.sub(r'<script type="application/ld\+json">.*?</script>\n', "", page, flags=re.S)
+
+
 def faq_page():
     P = FAQ
     body = "".join(f'<section class="faq" aria-label="{e(t)}"><div class="section-intro"><h2>{e(t)}</h2></div>{faq_html(qs)}</section>' for t, qs in P["groups"])
@@ -1124,6 +1138,7 @@ def main():
     write("our-work.html", work_page())
     write("pricing.html", pricing_page())
     write("faq.html", faq_page())
+    write("404.html", not_found_page())
     os.makedirs(os.path.join(ROOT, "our-work"), exist_ok=True)
     for c in CASE_STUDIES:
         write("our-work/" + c["slug"] + ".html", case_page(c))
