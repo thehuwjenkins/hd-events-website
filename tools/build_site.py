@@ -12,6 +12,12 @@ import datetime, html, json, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 from site_content import *  # noqa
 
+# Draft case studies are only built when asked for, so an unfinished page can't be published.
+if not os.environ.get("PREVIEW_DRAFTS"):
+    CASE_STUDIES = [c for c in CASE_STUDIES if not c.get("draft")]
+    if any("TODO" in repr(c) for c in CASE_STUDIES):
+        raise SystemExit("A case study still has TODO notes in it: finish it or mark it draft=True")
+
 ROOT = os.path.join(os.path.dirname(__file__), "..", "public")
 TODAY = datetime.date.today().isoformat()
 e = html.escape
@@ -527,7 +533,7 @@ def event_jsonld(ev):
     out = {"@type": "Event", "name": ev["title"], "startDate": ev["start"] if len(ev["start"]) == 10 else start.isoformat(), "endDate": ev["start"] if len(ev["start"]) == 10 and not ev.get("end") else end.isoformat(),
            "eventStatus": "https://schema.org/EventCancelled" if status == "cancelled" else "https://schema.org/EventScheduled",
            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": place,
-           "description": ev.get("description", ""), "organizer": {"@type": "Organization", "@id": ORG_ID, "name": "HD Events", "url": SITE + "/"}}
+           "description": ev.get("description", ""), "organizer": {"@type": "Organization", "name": ev["organiser"][0], "url": ev["organiser"][1]} if ev.get("organiser") else {"@type": "Organization", "@id": ORG_ID, "name": "HD Events", "url": SITE + "/"}}
     if ev.get("poster") or ev.get("banner"):
         out["image"] = [SITE + "/assets/" + x for x in (ev.get("poster"), ev.get("banner")) if x]
     if ev.get("slug"):
@@ -1062,11 +1068,17 @@ def case_page(c):
     chips = "".join(f"<li>{e(x)}</li>" for x in c["kit"])
     gallery = "".join(f'<figure><img src="/assets/{img}" alt="{e(alt)}" loading="lazy"><figcaption>{e(alt)}</figcaption></figure>' for img, alt in c["gallery"])
     related = "".join(f'<a href="/{r}"><b>{e(PAGES[r]["short"])}</b><span>{e(PAGES[r]["description"][:90].rsplit(" ", 1)[0])}… ↗</span></a>' for r in c["related"])
-    body = f'''  <section class="page-intro"><h2>The brief</h2><div><p><b>Client:</b> {e(c["client"])}<br><b>Service:</b> {e(c["service"])}</p><p>{e(c["brief"])}</p></div></section>
-  <section class="svc" aria-labelledby="built-title"><div class="section-intro"><p class="eyebrow"><i></i> WHAT WE BUILT</p><h2 id="built-title">The build, in detail.</h2></div>
-    <div class="svc-grid">{built}</div><ul class="event-types" aria-label="Kit supplied">{chips}</ul></section>
-  <section class="page-gallery" aria-label="Photos"><div class="gallery-row n{len(c["gallery"])}">{gallery}</div></section>
-  <section class="page-intro"><h2>Want one like it?</h2><div><p>Every HD Events lectern is built to order. Choose your screen, microphone, finish and extras in our <a class="in-text" href="/digital-lecterns#build">lectern configurator</a> and see the price as you go, or read the <a class="in-text" href="/digital-lectern-guide">digital lectern buyer's guide</a>.</p></div></section>
+    extra_lines = "".join(f"<br><b>{label}:</b> {e(c[k])}" for label, k in (("Location", "location"), ("Years", "years")) if c.get(k))
+    chips = f'<ul class="event-types" aria-label="Kit supplied">{chips}</ul>' if chips else ""
+    story = "".join(f'<section class="page-intro"><h2>{e(t)}</h2><div>{"".join(f"<p>{e(x)}</p>" for x in ps)}</div></section>' for t, ps in c.get("story", []))
+    closing_title, closing_html = c.get("closing") or ("Want one like it?", """Every HD Events lectern is built to order. Choose your screen, microphone, finish and extras in our <a class="in-text" href="/digital-lecterns#build">lectern configurator</a> and see the price as you go, or read the <a class="in-text" href="/digital-lectern-guide">digital lectern buyer's guide</a>.""")
+    photo_credit = f'<p class="hint">{e(c["credit"])}</p>' if c.get("credit") else ""
+    built_html = f'''<section class="svc" aria-labelledby="built-title"><div class="section-intro"><p class="eyebrow"><i></i> {e(c.get("built_eyebrow", "WHAT WE BUILT"))}</p><h2 id="built-title">{e(c.get("built_title", "The build, in detail."))}</h2></div>
+    <div class="svc-grid">{built}</div>{chips}</section>''' if c["built"] else ""
+    body = f'''  <section class="page-intro"><h2>The brief</h2><div><p><b>Client:</b> {e(c["client"])}{extra_lines}<br><b>Service:</b> {e(c["service"])}</p><p>{e(c["brief"])}</p></div></section>
+  {built_html}
+  {story}<section class="page-gallery" aria-label="Photos"><div class="gallery-row n{len(c["gallery"])}{c.get("gallery_class", "")}">{gallery}</div>{photo_credit}</section>
+  <section class="page-intro"><h2>{e(closing_title)}</h2><div><p>{closing_html}</p></div></section>
   <section class="more-services" aria-labelledby="related-title"><div class="section-intro"><p class="eyebrow"><i></i> RELATED</p><h2 id="related-title">You may also like.</h2></div><div class="service-cards">{related}</div></section>
 '''
     page_url = url(slug)
@@ -1080,8 +1092,8 @@ def case_page(c):
 
 def work_page():
     title = "Our Work | Case Studies & Recent Events | HD Events"
-    desc = "Case studies and recent events from HD Events: custom digital lecterns for the Brangwyn Hall, a dinner beneath Concorde, conferences, stadiums and festivals."
-    cases = "".join(f'''<a class="work-case" href="/our-work/{c["slug"]}"><img src="/assets/{c["card_img"]}" alt="{e(c["gallery"][-1][1])}" loading="lazy"><span class="eyebrow">CASE STUDY</span><b>{e(c["short"])}</b><span>{e(c["lead"])}</span><span class="ct-go">Read the case study →</span></a>''' for c in CASE_STUDIES)
+    desc = "Case studies and recent events from HD Events: digital lecterns for the Brangwyn Hall, JOPOFEST on Gower, a dinner beneath Concorde, conferences and stadiums."
+    cases = "".join(f'''<a class="work-case" href="/our-work/{c["slug"]}"><img src="/assets/{c["card_img"]}" alt="{e(c.get("hero_alt") or c["gallery"][-1][1])}" loading="lazy"><span class="eyebrow">CASE STUDY</span><b>{e(c["short"])}</b><span>{e(c["lead"])}</span><span class="ct-go">Read the case study →</span></a>''' for c in CASE_STUDIES)
     work = "".join(f'''<figure class="work-item"><img src="/assets/{img}" alt="{e(d)}" loading="lazy"><figcaption><b>{e(t)}</b>{e(d)} <a class="in-text" href="/{link}">{e(PAGES[link]["short"])} →</a></figcaption></figure>''' for img, t, d, link in WORK)
     body = f'''  <section class="work-cases" aria-labelledby="cases-title"><div class="section-intro"><p class="eyebrow"><i></i> CASE STUDIES</p><h2 id="cases-title">How we built it.</h2></div><div class="work-case-grid">{cases}</div></section>
   <section class="work-recent" aria-labelledby="recent-title"><div class="section-intro"><p class="eyebrow"><i></i> RECENT EVENTS</p><h2 id="recent-title">Where we've worked.</h2></div><div class="work-grid">{work}</div></section>

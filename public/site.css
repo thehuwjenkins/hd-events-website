@@ -522,3 +522,7 @@ dialog#enquiry .dialog-contact a { color: #d8d8e0; }
 .feat-ev-tag.amber { background: #ffb020; }
 #lxSpec { background: #15161f; color: #fff; border: 1px solid #ffffff2e; border-radius: 10px; padding: 12px; font: inherit; font-size: 14px; line-height: 1.5; margin-top: 6px; }
 #lxBuildSummary p { font-size: 14px; color: #c9c9d4; }
+
+/* Case study galleries of upright photos: keep heads in frame */
+.gallery-row.portrait figure { aspect-ratio: 3/4; }
+.page-gallery > .hint { margin-top: 12px; }
