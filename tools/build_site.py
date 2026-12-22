@@ -478,17 +478,26 @@ def _nice_dates(start, end):
     return day(start) + (" · " + _nice_time(start) if has_time else "")
 
 
+def ribbon(status):
+    """Diagonal banner across an event image: red for sold out or cancelled, amber for anything else."""
+    return f'<span class="ev-ribbon{" red" if status in ("sold out", "cancelled") else ""}">{e(status.capitalize())}</span>' if status else ""
+
+
+def alt_date(ev):
+    return f'<a class="button solid" href="/events/{ev["alt"][0]}">{e(ev["alt"][1])} <span>→</span></a>' if ev.get("alt") else ""
+
+
 def event_card(ev):
     start, end = _when(ev)
     status = (ev.get("status") or "").lower()
     where = ", ".join(x for x in (ev.get("venue"), ev.get("town")) if x)
     poster = (f'<img src="/assets/{e(ev["poster"])}" alt="Poster for {e(ev["title"])}" loading="lazy">' if ev.get("poster")
               else f'<div class="ev-noposter" aria-hidden="true"><span>{e(ev["title"])}</span></div>')
-    tag = f'<span class="ev-status">{e(status.title())}</span>' if status else ""
+    tag = ribbon(status)
     if status == "cancelled":
         cta = '<span class="button ev-off" aria-disabled="true">Cancelled</span>'
     elif status == "sold out":
-        cta = '<span class="button ev-off" aria-disabled="true">Sold out</span>'
+        cta = '<span class="button ev-off" aria-disabled="true">Sold out</span>' + alt_date(ev)
     elif ev.get("tickets"):
         cta = f'<a class="button solid ev-tickets" href="{e(ev["tickets"])}" target="_blank" rel="noopener">Buy tickets <span>↗</span></a>'
     else:
@@ -621,7 +630,7 @@ def event_page(ev):
     if status == "cancelled":
         cta = '<span class="button ev-off" aria-disabled="true">Cancelled</span>'
     elif status == "sold out":
-        cta = '<span class="button ev-off" aria-disabled="true">Sold out</span>'
+        cta = '<span class="button ev-off" aria-disabled="true">Sold out</span>' + alt_date(ev)
     elif ev.get("tickets"):
         cta = f'<a class="button solid ev-buy" href="{e(ev["tickets"])}" target="_blank" rel="noopener">Buy tickets <span>↗</span></a>'
     else:
@@ -665,7 +674,7 @@ def event_page(ev):
 <main id="main">
   <section class="evp-hero" aria-labelledby="page-title" data-end="{end.isoformat()}">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/events">Events</a> <span aria-hidden="true">/</span> <span aria-current="page">{e(ev["title"])}</span></nav>
-    {f'<figure class="evp-banner"><img src="/assets/{e(ev["banner"])}" alt="{e(ev["title"])}: {e(ev.get("subtitle", ""))} at {e(where)}" width="2000" height="1041"></figure>' if ev.get("banner") else ""}
+    {f'<figure class="evp-banner"><img src="/assets/{e(ev["banner"])}" alt="{e(ev["title"])}: {e(ev.get("subtitle", ""))} at {e(where)}" width="2000" height="1041">{ribbon(status)}</figure>' if ev.get("banner") else ""}
     <div class="evp-head">
       <div><p class="eyebrow"><i></i> {e((ev.get("subtitle") or "Live event").upper())}</p>
         <h1 id="page-title">{e(ev["title"])}</h1>
@@ -676,7 +685,7 @@ def event_page(ev):
   </section>
 
   <section class="evp-body">
-    {f'<figure class="evp-poster"><img src="/assets/{e(ev["poster"])}" alt="Poster for {e(ev["title"])}" loading="lazy" width="1200" height="1500"></figure>' if ev.get("poster") else ""}
+    {f'<figure class="evp-poster"><img src="/assets/{e(ev["poster"])}" alt="Poster for {e(ev["title"])}" loading="lazy" width="1200" height="1500">{ribbon(status)}</figure>' if ev.get("poster") else ""}
     <div class="evp-text">
       <h2>About the event</h2>
       {about}
@@ -719,7 +728,10 @@ def featured_event_banner():
         if end.date() < datetime.date.today():
             continue
         where = ", ".join(x for x in (ev.get("venue"), ev.get("town")) if x)
-        out.append(f'''<aside class="feat-ev" data-end="{end.isoformat()}" aria-label="Upcoming event"><a href="/events/{ev["slug"]}" class="feat-ev-link"><span class="feat-ev-tag">On sale now</span><span><b>{e(ev["title"])}</b> · {_nice_dates(start, end).split(" · ")[0]} · {e(where)}</span></a>{f'<a class="feat-ev-btn" href="{e(ev["tickets"])}" target="_blank" rel="noopener">Get tickets ↗</a>' if ev.get("tickets") else ""}</aside>''')
+        status = (ev.get("status") or "").lower()
+        off = status in ("sold out", "cancelled")
+        tag = f'<span class="feat-ev-tag{" red" if off else " amber" if status else ""}">{e(status.capitalize() or "On sale now")}</span>'
+        out.append(f'''<aside class="feat-ev" data-end="{end.isoformat()}" aria-label="Upcoming event"><a href="/events/{ev["slug"]}" class="feat-ev-link">{tag}<span><b>{e(ev["title"])}</b> · {_nice_dates(start, end).split(" · ")[0]} · {e(where)}</span></a>{f'<a class="feat-ev-btn" href="{e(ev["tickets"])}" target="_blank" rel="noopener">Get tickets ↗</a>' if ev.get("tickets") and not off else ""}</aside>''')
     if not out:
         return ""
     return "<!-- featured-event -->" + "".join(out) + "<script>document.querySelectorAll('.feat-ev').forEach(function(a){if(new Date(a.dataset.end)<new Date())a.remove();});</script><!-- /featured-event -->"

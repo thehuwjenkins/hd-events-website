@@ -739,7 +739,7 @@ EVENTS = [
         about=[
             "Fresh from the success of their collaborative single ‘Last Day on Earth’, Bronwen and Taff Rapids join forces for a special evening of storytelling and song!",
             "Welsh country music at its best, and the perfect evening out for live music lovers.",
-            "Limited tickets available, don’t miss out.",
+            "Friday 29 January is now sold out. Tickets for the extra date, Saturday 30 January, are almost all gone.",
         ],
         lineup=[
             ("Bronwen Lewis", "Live music and stories"),
@@ -748,7 +748,8 @@ EVENTS = [
         tickets="https://www.ticketsource.com/hdevents/t-zoxmeed",
         on_sale="2026-11-28",
         price="Adults £20 · Children £10",
-        status="Last few tickets",
+        status="Sold out",
+        alt=("bronwen-lewis-taff-rapids-saturday", "See Saturday 30 January"),  # where to send people once sold out
         feature=True,
     ),
     dict(
@@ -762,11 +763,11 @@ EVENTS = [
         address="St David's Church, Neath SA11 3EP",
         poster="events/bronwen-lewis-taff-rapids-extra-date-poster.jpg",
         banner="events/bronwen-lewis-taff-rapids-banner.jpg",
-        description="Extra date added! With Friday nearly sold out, Bronwen Lewis and Taff Rapids play a second night at St David's Church, Neath, on Saturday 30 January. Welsh country, bluegrass and stories.",
+        description="Extra date added! With Friday sold out, Bronwen Lewis and Taff Rapids play a second night at St David's Church, Neath, on Saturday 30 January. Welsh country, bluegrass and stories.",
         about=[
-            "Extra date added! Friday night is nearly sold out, so Bronwen and Taff Rapids are back for a second evening of storytelling and song on Saturday 30 January.",
+            "Extra date added! Friday night is sold out, so Bronwen and Taff Rapids are back for a second evening of storytelling and song on Saturday 30 January.",
             "Fresh from the success of their collaborative single \u2018Last Day on Earth\u2019: Welsh country music at its best, and the perfect evening out for live music lovers.",
-            "Limited tickets available, don\u2019t miss out.",
+            "Tickets are almost all gone, don\u2019t miss out.",
         ],
         lineup=[
             ("Bronwen Lewis", "Live music and stories"),
@@ -775,6 +776,7 @@ EVENTS = [
         tickets="https://www.ticketsource.com/hdevents/bronwen-lewis-and-taff-rapids/e-gmavbrb",
         on_sale="2026-12-12",
         price="Adults £20 · Children £10",
+        status="Almost all gone",
         feature=True,
     ),    dict(
         slug="jopofest-2027",

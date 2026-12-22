@@ -28,7 +28,7 @@
     el.className = 'ev-card';
     el.dataset.end = endOf(e).toISOString();
     el.dataset.start = parse(e.start).toISOString();
-    el.innerHTML = `<figure class="ev-poster">${poster}${status ? `<span class="ev-status">${esc(status.replace(/\b\w/g, c => c.toUpperCase()))}</span>` : ''}</figure>
+    el.innerHTML = `<figure class="ev-poster">${poster}${status ? `<span class="ev-ribbon${status === 'sold out' || status === 'cancelled' ? ' red' : ''}">${esc(status)}</span>` : ''}</figure>
       <div class="ev-body"><p class="ev-date"><time datetime="${esc(e.start)}">${esc(nice(e))}</time></p><h3>${esc(e.title)}</h3>
       ${where ? `<p class="ev-where">${esc(where)}</p>` : ''}<p class="ev-desc">${esc(e.description)}</p><div class="ev-cta">${cta}${e.price ? `<span class="ev-price">${esc(e.price)}</span>` : ''}</div></div>`;
     return el;
