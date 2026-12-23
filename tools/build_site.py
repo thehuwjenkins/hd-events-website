@@ -405,7 +405,7 @@ def service_page(slug, p):
   <div class="ribbon-divider" data-ribbon="0" aria-hidden="true"><canvas></canvas></div>
 
   {f'<section class="page-gallery" aria-label="Photos from our events"><div class="gallery-row n{len(p["gallery"])}">{gallery}</div></section>' if p["gallery"] else ""}
-  {featured_cases(p["cases_title"]) if p.get("cases_title") else ""}
+  {featured_cases(p["cases_title"], p.get("cases")) if p.get("cases_title") else ""}
 
   {packages}
   {lectern_cta}
@@ -1101,9 +1101,9 @@ def case_card(c):
     return f'''<a class="work-case" href="/our-work/{c["slug"]}"><img src="/assets/{c["card_img"]}" alt="{e(c.get("hero_alt") or c["gallery"][-1][1])}" loading="lazy"><span class="eyebrow">CASE STUDY</span><b>{e(c["short"])}</b><span>{e(c["lead"])}</span><span class="ct-go">Read the case study →</span></a>'''
 
 
-def featured_cases(title):
+def featured_cases(title, slugs=None):
     by_slug = {c["slug"]: c for c in CASE_STUDIES}
-    cards = "".join(case_card(by_slug[s]) for s in FEATURED_CASES)
+    cards = "".join(case_card(by_slug[s]) for s in slugs or FEATURED_CASES)
     return f'''<section class="work-cases featured" aria-labelledby="fcases-title"><div class="section-intro"><p class="eyebrow"><i></i> CASE STUDIES</p><h2 id="fcases-title">{e(title)}</h2></div><div class="work-case-grid">{cards}</div><p class="work-all"><a class="in-text" href="/our-work">See all our work</a></p></section>'''
 
 

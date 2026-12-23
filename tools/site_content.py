@@ -1063,7 +1063,8 @@ PAGES["av-hire-cardiff"] = dict(
     price="Cardiff event packages from <b>£500</b>",
     facts=[("From £500", "event packages"), ("From £85", "AV delivery each way"), ("Own technicians", "set up and run it"), ("Insured", "and PAT tested")],
     intro_title="City events, planned around access.",
-    intro=["City-centre venues often mean booked loading slots, shared lifts and a short window between one event leaving and yours arriving. We ask about access at the start, then plan the kit, vehicle and crew around it.",
+    intro=["In Cardiff we have supplied the PA and audio support for Ian H Watkins' launch event at Clarendon Fine Art, with speeches and live performances, and looked after production for Bronwen Lewis's Big Night In at the Wales Millennium Centre in April 2026.",
+           "City-centre venues often mean booked loading slots, shared lifts and a short window between one event leaving and yours arriving. We ask about access at the start, then plan the kit, vehicle and crew around it.",
            "You deal with one team throughout. The people who quote the job know what is on the van, and the technician who sets up can stay to run the event and pack down the same night."],
     services_title="What we supply for Cardiff events",
     services=[
@@ -1079,11 +1080,14 @@ PAGES["av-hire-cardiff"] = dict(
     packages=True,
     faqs=[
         ("Are you based in Cardiff?", "No, our base is in Neath, west of Cardiff along the M4. The equipment and technicians travel together, and any travel cost is shown in your quote."),
+        ("Do you deliver to Cardiff?", "Yes. AV delivery to Cardiff starts from £85 each way, and we can collect the same night. If you book a technician, they travel with the equipment and set it up."),
+        ("Which Cardiff venues have you worked at?", "Clarendon Fine Art, where we supplied the PA and audio support for a launch event, and the Wales Millennium Centre, where we looked after production for Bronwen Lewis's show in April 2026."),
         ("How much is AV hire in Cardiff?", "Event packages start from £500 for smaller rooms of up to 150 guests. Larger conferences and dinners are quoted individually with every item listed."),
         ("Can you work with a Cardiff venue's own AV team?", "Yes. We can provide the whole setup or add to what the venue has, such as extra microphones, a lectern or relay screens."),
         ("What do you need to know about the venue?", "The address, room name, access times, where a van can load, and whether there is a lift. If you don't have those, give us the venue contact and we can ask."),
     ],
-    related=["conference-av-hire", "awards-gala-dinners", "av-hire-south-wales", "areas-we-cover"],
+    related=["conference-av-hire", "digital-lecterns", "av-hire-south-wales", "av-hire-swansea"],
+    lectern_promo="lectern-studio-hall.jpg",
     service_type="Audio visual equipment hire in Cardiff", area="Cardiff", hero_actions=_CTA,
 )
 
@@ -1113,12 +1117,13 @@ PAGES["av-hire-swansea"] = dict(
     gallery=[("lectern-steel-awards.jpg", "Brushed steel digital lectern branded for the 2026 Player Awards at the Brangwyn Hall"), ("stadium-mic.jpg", "sE Electronics microphone pitchside at the Swansea.com Stadium"), ("digital-lecterns-portrait.jpg", "The pair of HD Events digital lecterns at the Brangwyn Hall")],
     packages=True,
     faqs=[
-        ("Which Swansea venues have you worked with?", "We built two custom digital lecterns for the Brangwyn Hall and have supplied pitchside audio at the Swansea.com Stadium. There is a full Brangwyn Hall case study on our work page."),
+        ("Which Swansea venues have you worked with?", "We built two custom digital lecterns for the Brangwyn Hall and have supplied pitchside audio at the Swansea.com Stadium. You can read the Brangwyn Hall case study on this website."),
         ("Can you visit our Swansea venue first?", "Usually, yes. We are based in Neath, so a visit to check the room, power and access is easy to arrange."),
         ("How much is AV hire in Swansea?", "Event packages start from £500 for up to 150 guests. A digital lectern on its own is from £250 per day plus delivery."),
         ("Can I hire a PA in Swansea without a technician?", "Yes. We dry hire PA, mixing desks, microphones and lighting to bands, venues and crews."),
     ],
-    related=["pa-hire-south-wales", "digital-lecterns", "av-hire-south-wales", "areas-we-cover"],
+    related=["pa-hire-south-wales", "digital-lecterns", "av-hire-south-wales", "av-hire-cardiff"],
+    cases_title="Our work in and around Swansea.", cases=["brangwyn-hall-digital-lecterns", "the-barn-dance-weobley-castle"],
     lectern_promo="lectern-studio-hall.jpg",
     service_type="Audio visual equipment hire in Swansea", area="Swansea", hero_actions=_CTA,
 )
