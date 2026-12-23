@@ -170,6 +170,7 @@ document.querySelectorAll('form.enq-form').forEach(form => {
   field('type').append(...types.map(t => new Option(t)));
   box.querySelector('.wa-close').onclick = () => box.close();
   skip.addEventListener('click', () => box.close());
+  field('phone').addEventListener('input', e => e.target.setCustomValidity(''));
 
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[href^="https://wa.me/' + number + '"]');
