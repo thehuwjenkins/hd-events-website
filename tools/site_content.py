@@ -819,6 +819,11 @@ EVENTS = [
 
 
 # ---------- About, Our work and case studies ----------
+# Clients and customers, shown on the home page and Our work. Names only, no logos.
+CLIENTS = ["Bronwen Lewis", "Max Boyce", "BBC", "Afanti Media", "NHS", "Entertainment Nation",
+           "Swansea Council", "Cardiff Council", "Who's Molly?", "In It Together Festival",
+           "Wynne Evans", "S Club 7"]
+
 FOUNDED = 2019
 FOUNDER = "Huw Jenkins"
 TOWN = "Neath"

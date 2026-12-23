@@ -862,6 +862,7 @@ def update_home():
         s = s.replace('<script src="/contact.js"></script>', '<script src="/contact.js"></script>\n<script src="/nav.js"></script>', 1)
     s = s.replace('src="assets/', 'src="/assets/')
     s = re.sub(r"<!-- case-studies -->.*?<!-- /case-studies -->", lambda m: "<!-- case-studies -->" + featured_cases("Events we've worked on.") + "<!-- /case-studies -->", s, count=1, flags=re.S)
+    s = re.sub(r"<!-- clients -->.*?<!-- /clients -->", lambda m: "<!-- clients -->" + clients_block() + "<!-- /clients -->", s, count=1, flags=re.S)
     open(path, "w", encoding="utf-8").write(s)
 
 
@@ -1106,6 +1107,11 @@ def featured_cases(title):
     return f'''<section class="work-cases featured" aria-labelledby="fcases-title"><div class="section-intro"><p class="eyebrow"><i></i> CASE STUDIES</p><h2 id="fcases-title">{e(title)}</h2></div><div class="work-case-grid">{cards}</div><p class="work-all"><a class="in-text" href="/our-work">See all our work</a></p></section>'''
 
 
+def clients_block():
+    names = "".join(f"<li>{e(c)}</li>" for c in CLIENTS)
+    return f'''<section class="clients" id="clients" aria-labelledby="clients-title"><div class="section-intro"><p class="eyebrow"><i></i> CLIENTS &amp; CUSTOMERS</p><h2 id="clients-title">Who we've worked with.</h2></div><ul class="client-list">{names}</ul></section>'''
+
+
 def work_page():
     title = "Our Work | Case Studies & Recent Events | HD Events"
     desc = "Case studies and recent events from HD Events: digital lecterns for the Brangwyn Hall, JOPOFEST on Gower, a dinner beneath Concorde, conferences and stadiums."
@@ -1113,6 +1119,7 @@ def work_page():
     work = "".join(f'''<figure class="work-item"><img src="/assets/{img}" alt="{e(d)}" loading="lazy"><figcaption><b>{e(t)}</b>{e(d)} <a class="in-text" href="/{link}">{e(PAGES[link]["short"])} →</a></figcaption></figure>''' for img, t, d, link in WORK)
     body = f'''  <section class="work-cases" aria-labelledby="cases-title"><div class="section-intro"><p class="eyebrow"><i></i> CASE STUDIES</p><h2 id="cases-title">How we built it.</h2></div><div class="work-case-grid">{cases}</div></section>
   <section class="work-recent" aria-labelledby="recent-title"><div class="section-intro"><p class="eyebrow"><i></i> RECENT EVENTS</p><h2 id="recent-title">Where we've worked.</h2></div><div class="work-grid">{work}</div></section>
+  {clients_block()}
 '''
     extra = [{"@type": "CollectionPage", "@id": url("our-work") + "#collection", "url": url("our-work"), "name": title,
               "hasPart": [{"@type": "Article", "@id": url("our-work/" + c["slug"]) + "#article", "url": url("our-work/" + c["slug"]), "headline": c["short"] + ": case study"} for c in CASE_STUDIES]}]
@@ -1197,6 +1204,7 @@ def main():
             "- Custom digital lecterns built to specification from £1,465, or hire from £250 per day plus delivery.\n",
             "- Guide prices: full stage infrastructure from £750; event crew from £300 per day; AV delivery from £85 each way.\n",
             "- Recent work includes a corporate dinner beneath Concorde, custom digital lecterns for the Brangwyn Hall in Swansea, concerts in cathedrals and theatres, and stadium and festival events.\n",
+            "- Clients and customers include: " + ", ".join(CLIENTS) + ".\n",
             f"- Contact: {PHONE} · {EMAIL} · WhatsApp {WHATSAPP}\n",
             "\n## Digital lecterns (hire, sale and custom builds)\n",
             f"- Hire: from £{LECTERN['hire_price']} per day plus delivery, on its own or with a full AV package, UK-wide including London: {url('digital-lecterns')}#hire\n",
