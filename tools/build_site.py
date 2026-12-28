@@ -349,7 +349,7 @@ def service_page(slug, p):
                       "additionalProperty": [{"@type": "PropertyValue", "name": "Included", "value": x} for x in L["included"]],
                       "offers": {"@type": "Offer", "url": page_url + "#build", "priceCurrency": "GBP", "price": L["base_price"],
                                  "priceSpecification": {**no_vat, "price": L["base_price"]}, "itemCondition": "https://schema.org/NewCondition",
-                                 "availability": "https://schema.org/MadeToOrder", "seller": {"@id": ORG_ID},
+                                 "availability": "https://schema.org/PreOrder", "seller": {"@id": ORG_ID},
                                  "areaServed": {"@type": "Country", "name": "United Kingdom"}}})
         graph.append({"@type": "Service", "@id": page_url + "#hire", "name": "Digital lectern hire", "serviceType": "Digital lectern hire",
                       "description": L["hire_note"], "provider": {"@id": ORG_ID}, "areaServed": ORG["areaServed"], "url": page_url + "#hire",
@@ -535,8 +535,12 @@ def event_jsonld(ev):
            "eventStatus": "https://schema.org/EventCancelled" if status == "cancelled" else "https://schema.org/EventScheduled",
            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": place,
            "description": ev.get("description", ""), "organizer": {"@type": "Organization", "name": ev["organiser"][0], "url": ev["organiser"][1]} if ev.get("organiser") else {"@type": "Organization", "@id": ORG_ID, "name": "HD Events", "url": SITE + "/"}}
-    if ev.get("poster") or ev.get("banner"):
-        out["image"] = [SITE + "/assets/" + x for x in (ev.get("poster"), ev.get("banner")) if x]
+    images = []
+    for key in ("poster", "banner", "image"):
+        if ev.get(key) and ev[key] not in images:
+            images.append(ev[key])
+    if images:
+        out["image"] = [SITE + "/assets/" + x for x in images]
     if ev.get("slug"):
         out["url"] = SITE + "/events/" + ev["slug"]
     if ev.get("lineup"):
@@ -668,7 +672,7 @@ def event_page(ev):
 {HEAD_COMMON}
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-{social(title, desc, page_url, ev.get("banner") or ev.get("poster"))}
+{social(title, desc, page_url, ev.get("banner") or ev.get("poster") or ev.get("image"))}
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/home.css">
 <link rel="stylesheet" href="/site.css">
@@ -861,7 +865,7 @@ def update_home():
     if '/nav.js' not in s:
         s = s.replace('<script src="/contact.js"></script>', '<script src="/contact.js"></script>\n<script src="/nav.js"></script>', 1)
     s = s.replace('src="assets/', 'src="/assets/')
-    s = re.sub(r"<!-- case-studies -->.*?<!-- /case-studies -->", lambda m: "<!-- case-studies -->" + featured_cases("Events we've worked on.") + "<!-- /case-studies -->", s, count=1, flags=re.S)
+    s = re.sub(r"<!-- case-studies -->.*?<!-- /case-studies -->", lambda m: "<!-- case-studies -->" + featured_cases("Events we've worked on.", HOME_FEATURED_CASES) + "<!-- /case-studies -->", s, count=1, flags=re.S)
     s = re.sub(r"<!-- clients -->.*?<!-- /clients -->", lambda m: "<!-- clients -->" + clients_block() + "<!-- /clients -->", s, count=1, flags=re.S)
     open(path, "w", encoding="utf-8").write(s)
 
@@ -1000,7 +1004,7 @@ def stamp_assets():
 
 
 # ---------- About, Our work and case studies ----------
-def simple_page(slug, title, desc, hero, crumbs, eyebrow, h1, lead, body, graph_extra, facts=None, cta=True):
+def simple_page(slug, title, desc, hero, crumbs, eyebrow, h1, lead, body, graph_extra, facts=None, cta=True, hero_alt=""):
     page_url = url(slug)
     trail = [("Home", SITE + "/")] + [(n, url(s)) for n, s in crumbs]
     graph = [{"@type": "WebPage", "@id": page_url + "#webpage", "url": page_url, "name": title, "description": desc,
@@ -1026,7 +1030,7 @@ def simple_page(slug, title, desc, hero, crumbs, eyebrow, h1, lead, body, graph_
 {WHATSAPP_BUTTON}
 <main id="main">
   <section class="page-hero" aria-labelledby="page-title">
-    <div class="hero-media" aria-hidden="true"><img src="/assets/{hero}" alt=""></div>
+    <div class="hero-media"{"" if hero_alt else ' aria-hidden="true"'}><img src="/assets/{hero}" alt="{e(hero_alt)}"></div>
     <div class="hero-inner">
       <nav class="crumbs" aria-label="Breadcrumb">{crumb_html}</nav>
       <p class="eyebrow"><i></i> {e(eyebrow)}</p>
@@ -1071,7 +1075,7 @@ def case_page(c):
     chips = "".join(f"<li>{e(x)}</li>" for x in c["kit"])
     gallery = "".join(f'<figure><img src="/assets/{img}" alt="{e(alt)}" loading="lazy"><figcaption>{e(alt)}</figcaption></figure>' for img, alt in c["gallery"])
     related = "".join(f'<a href="/{r}"><b>{e(PAGES[r]["short"])}</b><span>{e(PAGES[r]["description"][:90].rsplit(" ", 1)[0])}… ↗</span></a>' for r in c["related"])
-    extra_lines = "".join(f"<br><b>{label}:</b> {e(c[k])}" for label, k in (("Location", "location"), ("Years", "years"), ("Dates", "dates")) if c.get(k))
+    extra_lines = "".join(f"<br><b>{label}:</b> {e(c[k])}" for label, k in (("Location", "location"), ("Years", "years"), ("Dates", "dates"), ("Attendance", "attendance"), ("Crew", "crew")) if c.get(k))
     chips = f'<ul class="event-types" aria-label="Kit supplied">{chips}</ul>' if chips else ""
     story = "".join(f'<section class="page-intro"><h2>{e(t)}</h2><div>{"".join(f"<p>{e(x)}</p>" for x in ps)}</div></section>' for t, ps in c.get("story", []))
     closing_title, closing_html = c.get("closing") or ("Want one like it?", """Every HD Events lectern is built to order. Choose your screen, microphone, finish and extras in our <a class="in-text" href="/digital-lecterns#build">lectern configurator</a> and see the price as you go, or read the <a class="in-text" href="/digital-lectern-guide">digital lectern buyer's guide</a>.""")
@@ -1090,20 +1094,21 @@ def case_page(c):
               "dateModified": TODAY, "inLanguage": "en-GB", "mainEntityOfPage": {"@id": page_url + "#webpage"},
               "about": [{"@type": "Place", "name": c["venue"], "address": {"@type": "PostalAddress", "addressLocality": c["town"], "addressCountry": "GB"}},
                         {"@type": "Thing", "name": c["service"]}]}]
-    return simple_page(slug, c["title"], c["description"], c["hero"], [("Our work", "our-work"), (c["short"], slug)], c["eyebrow"], c["h1"], c["lead"], body, extra)
+    return simple_page(slug, c["title"], c["description"], c["hero"], [("Our work", "our-work"), (c["short"], slug)], c["eyebrow"], c["h1"], c["lead"], body, extra, hero_alt=c.get("hero_alt", ""))
 
 
-# Case studies shown on the home page and the Festivals page
+# Case studies shown on the Festivals page, and on the home page with Brangwyn Hall added
 FEATURED_CASES = ["jopofest-festival-production", "the-barn-dance-weobley-castle", "neath-arts-festival"]
+HOME_FEATURED_CASES = FEATURED_CASES + ["brangwyn-hall-digital-lecterns"]
 
 
 def case_card(c):
-    return f'''<a class="work-case" href="/our-work/{c["slug"]}"><img src="/assets/{c["card_img"]}" alt="{e(c.get("hero_alt") or c["gallery"][-1][1])}" loading="lazy"><span class="eyebrow">CASE STUDY</span><b>{e(c["short"])}</b><span>{e(c["lead"])}</span><span class="ct-go">Read the case study →</span></a>'''
+    return f'''<a class="work-case" href="/our-work/{c["slug"]}"><img src="/assets/{c["card_img"]}" alt="{e(c.get("hero_alt") or c["gallery"][-1][1])}" loading="lazy"><span class="eyebrow">CASE STUDY</span><b>{e(c["short"])}</b><span>{e(c.get("card_lead") or c["lead"])}</span><span class="ct-go">Read the case study →</span></a>'''
 
 
-def featured_cases(title):
+def featured_cases(title, slugs=None):
     by_slug = {c["slug"]: c for c in CASE_STUDIES}
-    cards = "".join(case_card(by_slug[s]) for s in FEATURED_CASES)
+    cards = "".join(case_card(by_slug[s]) for s in (slugs or FEATURED_CASES))
     return f'''<section class="work-cases featured" aria-labelledby="fcases-title"><div class="section-intro"><p class="eyebrow"><i></i> CASE STUDIES</p><h2 id="fcases-title">{e(title)}</h2></div><div class="work-case-grid">{cards}</div><p class="work-all"><a class="in-text" href="/our-work">See all our work</a></p></section>'''
 
 
@@ -1124,7 +1129,8 @@ def work_page():
     extra = [{"@type": "CollectionPage", "@id": url("our-work") + "#collection", "url": url("our-work"), "name": title,
               "hasPart": [{"@type": "Article", "@id": url("our-work/" + c["slug"]) + "#article", "url": url("our-work/" + c["slug"]), "headline": c["short"] + ": case study"} for c in CASE_STUDIES]}]
     return simple_page("our-work", title, desc, "concorde-dinner-wide.jpg", [("Our work", "our-work")], "OUR WORK", "Our work,<br><span>case by case.</span>",
-                       "Custom digital lecterns, corporate dinners, conferences, concerts, stadium and festival events: a look at what we have built and run.", body, extra)
+                       "Custom digital lecterns, corporate dinners, conferences, concerts, stadium and festival events: a look at what we have built and run.", body, extra,
+                       hero_alt="Corporate dinner set beneath Concorde in its hangar, with stage, PA and lighting by HD Events")
 
 
 def pricing_page():
@@ -1187,9 +1193,11 @@ def main():
             os.remove(os.path.join(ROOT, old[1:]))
     webp_images()
     stamp_assets()
-    write("_redirects", "".join(f"{a} {b} 301\n" for a, b in REDIRECTS.items()))
     write("_headers", "/assets/*\n  Cache-Control: public, max-age=2592000\n/*.css\n  Cache-Control: public, max-age=86400\n/*.js\n  Cache-Control: public, max-age=86400\n")
     urls = [("", "1.0")] + [(s, "0.9" if PAGES[s]["nav"] != "More" else "0.6") for s in PAGES] + [("events", "0.8"), ("contact", "0.7"), ("about", "0.7"), ("our-work", "0.7"), ("pricing", "0.8"), ("faq", "0.7")] + [("our-work/" + c["slug"], "0.6") for c in CASE_STUDIES] + [("privacy", "0.3")] + [("events/" + ev["slug"], "0.7") for ev in EVENTS if ev.get("slug")]
+    # Permanent trailing-slash redirects. Cloudflare's default HTML handling answers these with 307.
+    slash_redirects = "".join(f"/{s}/ /{s} 301\n" for s, _ in urls if s)
+    write("_redirects", "".join(f"{a} {b} 301\n" for a, b in REDIRECTS.items()) + slash_redirects)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{url(s)}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n" for s, pr in urls) + "</urlset>\n")
     bots = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended", "DuckDuckBot"]
@@ -1217,6 +1225,9 @@ def main():
     for slug, p in PAGES.items():
         llms.append(f"- [{p['title'].split(' | ')[0]}]({url(slug)}): {p['description']}\n")
     llms.append(f"- [Upcoming events and tickets]({url('events')}): {EVENTS_PAGE['description']}\n")
+    llms.append(f"- [AV hire prices]({url('pricing')}): {PRICING['description']}\n")
+    llms.append(f"- [AV hire FAQ]({url('faq')}): {FAQ['description']}\n")
+    llms.append(f"- [Contact HD Events]({url('contact')}): {CONTACT_PAGE['description']}\n")
     for ev in EVENTS:
         if ev.get("slug"):
             llms.append(f"- [{ev['title']}]({url('events/' + ev['slug'])}): {ev.get('description', '')}\n")
