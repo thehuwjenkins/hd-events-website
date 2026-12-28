@@ -349,7 +349,7 @@ def service_page(slug, p):
                       "additionalProperty": [{"@type": "PropertyValue", "name": "Included", "value": x} for x in L["included"]],
                       "offers": {"@type": "Offer", "url": page_url + "#build", "priceCurrency": "GBP", "price": L["base_price"],
                                  "priceSpecification": {**no_vat, "price": L["base_price"]}, "itemCondition": "https://schema.org/NewCondition",
-                                 "availability": "https://schema.org/PreOrder", "seller": {"@id": ORG_ID},
+                                 "availability": "https://schema.org/MadeToOrder", "seller": {"@id": ORG_ID},
                                  "areaServed": {"@type": "Country", "name": "United Kingdom"}}})
         graph.append({"@type": "Service", "@id": page_url + "#hire", "name": "Digital lectern hire", "serviceType": "Digital lectern hire",
                       "description": L["hire_note"], "provider": {"@id": ORG_ID}, "areaServed": ORG["areaServed"], "url": page_url + "#hire",
