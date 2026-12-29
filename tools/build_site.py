@@ -405,7 +405,7 @@ def service_page(slug, p):
   <div class="ribbon-divider" data-ribbon="0" aria-hidden="true"><canvas></canvas></div>
 
   {f'<section class="page-gallery" aria-label="Photos from our events"><div class="gallery-row n{len(p["gallery"])}">{gallery}</div></section>' if p["gallery"] else ""}
-  {featured_cases(p["cases_title"]) if p.get("cases_title") else ""}
+  {featured_cases(p["cases_title"], p.get("cases")) if p.get("cases_title") else ""}
 
   {packages}
   {lectern_cta}
