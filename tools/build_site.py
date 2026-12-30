@@ -1209,7 +1209,7 @@ def main():
             "- Based in Neath, South Wales. Coverage: South Wales (Swansea, Neath, Port Talbot, Cardiff and surrounding areas), London, and events nationwide across the UK.\n",
             "- Equipment brands: " + ", ".join(BRANDS) + ".\n",
             "- Corporate packages from £500 (Speaker Essentials: lectern with microphone, two Sennheiser wireless mics, compact PA, laptop audio connection, delivery, setup and collection; up to 150 guests).\n",
-            "- Custom digital lecterns built to specification from £1,465, or hire from £250 per day plus delivery.\n",
+            "- Custom digital lecterns built to specification from £750, or hire from £90 per day plus delivery.\n",
             "- Guide prices: full stage infrastructure from £750; event crew from £300 per day; AV delivery from £85 each way.\n",
             "- Recent work includes a corporate dinner beneath Concorde, custom digital lecterns for the Brangwyn Hall in Swansea, concerts in cathedrals and theatres, and stadium and festival events.\n",
             "- Clients and customers include: " + ", ".join(CLIENTS) + ".\n",
