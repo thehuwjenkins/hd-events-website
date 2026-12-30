@@ -1193,7 +1193,7 @@ def main():
             os.remove(os.path.join(ROOT, old[1:]))
     webp_images()
     stamp_assets()
-    write("_headers", "/assets/*\n  Cache-Control: public, max-age=2592000\n/*.css\n  Cache-Control: public, max-age=86400\n/*.js\n  Cache-Control: public, max-age=86400\n")
+    write("_headers", "/assets/*\n  Cache-Control: public, max-age=2592000\n/*.css\n  Cache-Control: public, max-age=86400\n/*.js\n  Cache-Control: public, max-age=86400\n/llms.txt\n  Content-Type: text/plain; charset=utf-8\n")
     urls = [("", "1.0")] + [(s, "0.9" if PAGES[s]["nav"] != "More" else "0.6") for s in PAGES] + [("events", "0.8"), ("contact", "0.7"), ("about", "0.7"), ("our-work", "0.7"), ("pricing", "0.8"), ("faq", "0.7")] + [("our-work/" + c["slug"], "0.6") for c in CASE_STUDIES] + [("privacy", "0.3")] + [("events/" + ev["slug"], "0.7") for ev in EVENTS if ev.get("slug")]
     # Permanent trailing-slash redirects. Cloudflare's default HTML handling answers these with 307.
     slash_redirects = "".join(f"/{s}/ /{s} 301\n" for s, _ in urls if s)
